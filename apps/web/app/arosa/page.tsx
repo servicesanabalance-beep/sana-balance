@@ -8,6 +8,9 @@ import { BottomNav } from '@/components/bottom-nav'
 import { Reveal } from '@/components/reveal'
 import { ArosaGallery, type GalleryImage } from '@/components/arosa-gallery'
 import { Button } from '@sana-balance/ui'
+import { ExternalLink } from 'lucide-react'
+
+const HOTEL_URL = 'https://postresidenzamsee.ch'
 
 export const metadata: Metadata = {
   title: 'Massagen in Arosa – Hotel Postresidenz am See',
@@ -61,6 +64,12 @@ const jsonLd = {
     name: 'SanaBalance Massagen',
   },
   areaServed: { '@type': 'City', name: 'Arosa' },
+  location: {
+    '@type': 'Hotel',
+    name: 'Suitenhotel Postresidenz am See',
+    url: 'https://postresidenzamsee.ch',
+    address: { '@type': 'PostalAddress', addressLocality: 'Arosa', addressCountry: 'CH' },
+  },
   url: 'https://sanabalance.ch/arosa',
 }
 
@@ -100,7 +109,16 @@ export default function ArosaPage() {
             <Reveal>
               <p className="text-sana-brown text-lg md:text-xl leading-relaxed mb-6">
                 Ab Dezember 2026 biete ich als freischaffender Masseur Massagen in
-                Zusammenarbeit mit dem Hotel Postresidenz am See in Arosa an. In
+                Zusammenarbeit mit dem{' '}
+                <a
+                  href={HOTEL_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-semibold text-sana-brown-dark underline decoration-sana-gold underline-offset-4 hover:text-sana-gold transition-colors"
+                >
+                  Hotel Postresidenz am See
+                </a>{' '}
+                in Arosa an. In
                 entspannter Atmosphäre können sich Hotelgäste eine persönliche
                 Auszeit gönnen – ob nach einem aktiven Tag in den Bergen oder einfach
                 zum Wohlfühlen.
@@ -132,6 +150,25 @@ export default function ArosaPage() {
               </div>
             </Reveal>
             <ArosaGallery images={images} />
+
+            <Reveal>
+              <div className="mt-12 rounded-3xl border-2 border-sana-beige bg-white p-6 md:p-10 text-center shadow-md">
+                <h3 className="font-serif text-2xl md:text-3xl text-sana-brown-dark mb-3">
+                  Zimmer, Angebote &amp; Verfügbarkeit
+                </h3>
+                <p className="text-sana-brown text-lg leading-relaxed max-w-2xl mx-auto mb-6">
+                  Informieren Sie sich auf der Website des Suitenhotels Postresidenz am
+                  See über Zimmer, aktuelle Angebote und die Verfügbarkeit – und
+                  planen Sie Ihren Aufenthalt in Arosa.
+                </p>
+                <Button asChild size="lg">
+                  <a href={HOTEL_URL} target="_blank" rel="noopener">
+                    Zum Hotel Postresidenz am See
+                    <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </a>
+                </Button>
+              </div>
+            </Reveal>
           </div>
         </section>
 
