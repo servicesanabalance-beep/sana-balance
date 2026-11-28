@@ -5,13 +5,21 @@
     "services": "Massagen",
     "maderotherapy": "Maderotherapie",
     "reconnective": "Reconnective Healing®",
-    "booking": "Termin buchen"
+    "booking": "Termin buchen",
+    "arosa": "Hotel Arosa"
   },
   "hero": {
     "title": "Entspannen Sie Körper, Geist und Seele",
     "subtitle": "Willkommen in der Praxis SanaBalance.",
     "description": "Gönnen Sie sich eine Auszeit vom Alltag und erleben Sie wohltuende Massagen und ganzheitliche Behandlungen für Ihr körperliches und seelisches Wohlbefinden.",
-    "cta": "Termin buchen"
+    "cta": "Termin buchen",
+    "arosa": {
+      "label": "Neu ab Dezember 2026",
+      "title": "SanaBalance Massagen neu auch in Arosa",
+      "description": "In Zusammenarbeit mit dem Hotel Postresidenz am See: persönliche Auszeit für Hotelgäste – nach einem aktiven Tag in den Bergen oder einfach zum Wohlfühlen.",
+      "book": "Buchen",
+      "more": "Mehr erfahren"
+    }
   },
   "features": {
     "atmosphere": {
