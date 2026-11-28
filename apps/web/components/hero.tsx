@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@sana-balance/ui'
 
 /** Time each hero slide stays visible, in milliseconds. */
-const SLIDE_INTERVAL_MS = 2500
+const SLIDE_INTERVAL_MS = 4000
 
 export function Hero() {
   const t = useTranslations('hero')
