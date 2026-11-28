@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { ScrollToTop } from '@/components/scroll-to-top'
+import { BottomNav } from '@/components/bottom-nav'
 import { Reveal } from '@/components/reveal'
 import { ArosaGallery, type GalleryImage } from '@/components/arosa-gallery'
 import { Button } from '@sana-balance/ui'
@@ -157,6 +158,7 @@ export default function ArosaPage() {
       <div className="pb-16 lg:pb-0">
         <Footer />
       </div>
+      <BottomNav />
       <ScrollToTop />
     </>
   )
