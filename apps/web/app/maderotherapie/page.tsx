@@ -9,6 +9,8 @@ import { Reveal } from '@/components/reveal'
 import { ZoomImage } from '@/components/zoom-image'
 import { MaderoPrices } from '@/components/madero-prices'
 import { Button } from '@sana-balance/ui'
+import { ColombiaMap, WoodTools, BodyFlow } from '@/components/madero-illustrations'
+import { Leaf, Hand, Sparkles, Droplets } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Maderotherapie in Grabs – SanaBalance',
@@ -118,6 +120,53 @@ export default function MaderotherapiePage() {
                 sizes="(min-width: 1024px) 480px, 100vw"
                 className="w-full h-auto max-h-[560px] object-cover rounded-2xl border-2 border-sana-beige shadow-xl"
               />
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Herkunft */}
+        <section className="section-sana bg-sana-cream overflow-x-clip">
+          <div className="container-sana max-w-5xl grid md:grid-cols-2 gap-10 items-center">
+            <Reveal from="left">
+              <div className="relative rounded-3xl border-2 border-sana-beige bg-white p-6 shadow-md text-sana-brown">
+                <ColombiaMap className="w-full max-w-xs mx-auto h-auto" />
+                <WoodTools className="w-40 h-auto mx-auto mt-2 opacity-80" />
+              </div>
+            </Reveal>
+            <Reveal from="right" delay={120}>
+              <h2 className="heading-section mb-4">Ursprung in Kolumbien</h2>
+              <div className="w-16 h-1 bg-sana-gold rounded-full mb-6" />
+              <p className="text-sana-brown text-lg leading-relaxed mb-6">
+                Die traditionelle Maderotherapie stammt aus Kolumbien. Dort verbindet man seit jeher speziell geformte
+                Holzelemente mit manuellen Massagetechniken. Der Name leitet sich vom spanischen «madera» ab – Holz.
+              </p>
+              <ul className="space-y-3 text-sana-brown text-lg">
+                <li className="flex gap-3"><Leaf className="w-6 h-6 text-sana-gold shrink-0 mt-0.5" aria-hidden="true" /> Natürliche Holzinstrumente in unterschiedlichen Formen für verschiedene Körperbereiche</li>
+                <li className="flex gap-3"><Hand className="w-6 h-6 text-sana-gold shrink-0 mt-0.5" aria-hidden="true" /> Kombination aus manuellen Massagegriffen und Holzelementen</li>
+                <li className="flex gap-3"><Droplets className="w-6 h-6 text-sana-gold shrink-0 mt-0.5" aria-hidden="true" /> Hochwertige Öle für optimales Gleiten</li>
+              </ul>
+            </Reveal>
+          </div>
+        </section>
+
+        {/* Wirkung */}
+        <section className="section-sana bg-white overflow-x-clip">
+          <div className="container-sana max-w-5xl grid md:grid-cols-[1fr_auto] gap-10 items-center">
+            <Reveal>
+              <h2 className="heading-section mb-4">Was Kundinnen und Kunden schätzen</h2>
+              <div className="w-16 h-1 bg-sana-gold rounded-full mb-6" />
+              <ul className="space-y-3 text-sana-brown text-lg leading-relaxed">
+                <li className="flex gap-3"><Sparkles className="w-5 h-5 text-sana-gold shrink-0 mt-1.5" aria-hidden="true" /> Ein angenehm straffes, glattes Hautgefühl</li>
+                <li className="flex gap-3"><Sparkles className="w-5 h-5 text-sana-gold shrink-0 mt-1.5" aria-hidden="true" /> Leichtigkeit in müden, schweren Beinen</li>
+                <li className="flex gap-3"><Sparkles className="w-5 h-5 text-sana-gold shrink-0 mt-1.5" aria-hidden="true" /> Gelockerte Muskulatur und tiefe Entspannung</li>
+                <li className="flex gap-3"><Sparkles className="w-5 h-5 text-sana-gold shrink-0 mt-1.5" aria-hidden="true" /> Ein gestärktes Körpergefühl und mehr Wohlbefinden</li>
+              </ul>
+              <p className="text-sm text-sana-brown mt-6">Das Empfinden ist individuell; Ergebnisse können nicht garantiert werden.</p>
+            </Reveal>
+            <Reveal from="right" delay={120}>
+              <div className="text-sana-brown mx-auto w-44 md:w-56">
+                <BodyFlow className="w-full h-auto" />
+              </div>
             </Reveal>
           </div>
         </section>
