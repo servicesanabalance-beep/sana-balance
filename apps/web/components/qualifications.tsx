@@ -5,7 +5,7 @@ import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { Award, X } from 'lucide-react'
 
-const diplomas = [
+const diplomas: { title: string; subtitle: string; image: string; landscape?: boolean }[] = [
   {
     title: 'Klassischer Masseur',
     subtitle: 'Diplom · Source Massage-Fachschule',
@@ -16,10 +16,18 @@ const diplomas = [
     subtitle: 'Diplom · Source Massage-Fachschule',
     image: '/sanabalance-diplome.jpeg',
   },
+  {
+    title: 'Maderotherapie Körper',
+    subtitle: 'Zertifikat · Madero Academy',
+    image: '/maderotherapie/zertifikat-maderotherapie.jpg',
+    landscape: true,
+  },
 ]
 
 export function Qualifications() {
-  const [active, setActive] = useState<string | null>(null)
+  const [activeDiploma, setActiveDiploma] = useState<(typeof diplomas)[number] | null>(null)
+  const active = activeDiploma?.image ?? null
+  const setActive = (v: string | null) => setActiveDiploma(diplomas.find((d) => d.image === v) ?? null)
   const [mounted, setMounted] = useState(false)
 
   useEffect(() => {
@@ -43,7 +51,7 @@ export function Qualifications() {
 
   return (
     <>
-      <div className="flex flex-col sm:flex-row gap-4">
+      <div className="flex flex-col lg:flex-row gap-4">
         {diplomas.map((d) => (
           <button
             key={d.title}
@@ -79,15 +87,15 @@ export function Qualifications() {
                 <X className="w-5 h-5" />
               </button>
               <div
-                className="relative w-full max-w-md aspect-[3/4] rounded-xl overflow-hidden shadow-2xl bg-white"
+                className={`relative w-full ${activeDiploma?.landscape ? 'max-w-4xl aspect-[10/7]' : 'max-w-md aspect-[3/4]'} rounded-xl overflow-hidden shadow-2xl bg-white`}
                 onClick={(e) => e.stopPropagation()}
               >
                 <Image
                   src={active}
-                  alt="Diplom"
+                  alt={activeDiploma?.title ?? 'Diplom'}
                   fill
                   className="object-contain"
-                  sizes="(max-width: 640px) 100vw, 480px"
+                  sizes="(max-width: 1024px) 100vw, 900px"
                 />
               </div>
             </div>,

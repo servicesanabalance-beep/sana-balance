@@ -58,6 +58,7 @@ const jsonLd = {
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Wellness Massage' } },
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Dorn & Breuss Massage' } },
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Sportmassage' } },
+    { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Maderotherapie' } },
     { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Mobile Massage' } },
   ],
 }

@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     "Wellness Massage",
     "Dorn Breuss Massage",
     "Sportmassage",
+    "Maderotherapie",
     "Mobile Massage",
     "Hausmassage",
     "SanaBalance",

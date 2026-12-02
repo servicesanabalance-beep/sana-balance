@@ -45,6 +45,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/maderotherapie" className="text-white/80 hover:text-white transition-colors">
+                  Maderotherapie
+                </Link>
+              </li>
+              <li>
                 <Link href="/arosa" className="text-white/80 hover:text-white transition-colors">
                   Hotel Arosa
                 </Link>

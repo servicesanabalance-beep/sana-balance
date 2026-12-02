@@ -48,7 +48,7 @@ export function About() {
             </CardHeader>
             <CardContent>
               <p className="text-sana-brown leading-relaxed text-lg">
-                Willkommen bei SanaBalance – Ihrem Ort für Entspannung und Regeneration. Wir verbinden traditionelle Massagetechniken mit modernem Fachwissen, um Körper und Geist in Einklang zu bringen. Unser Angebot umfasst klassische Massagen, Wellness-Behandlungen, Dorn & Breuss sowie Sportmassagen.
+                Willkommen bei SanaBalance – Ihrem Ort für Entspannung und Regeneration. Wir verbinden traditionelle Massagetechniken mit modernem Fachwissen, um Körper und Geist in Einklang zu bringen. Unser Angebot umfasst klassische Massagen, Wellness-Behandlungen, Dorn & Breuss, Sportmassagen sowie Maderotherapie.
               </p>
             </CardContent>
           </Card>

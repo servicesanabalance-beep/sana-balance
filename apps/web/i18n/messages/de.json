@@ -52,6 +52,10 @@
     "sport": {
       "name": "Sportmassage",
       "description": "Wenn Sie sportlich aktiv sind, egal ob als Profi- oder Freizeitsportler, ist eine Sportmassage ideal für Sie. Verspannungen werden gelöst und die Regeneration der Muskeln wird gefördert, sodass Sie sich schneller erholen."
+    },
+    "madero": {
+      "name": "Maderotherapie",
+      "description": "Die Maderotherapie ist eine Körperbehandlung mit speziellen Holzinstrumenten und hochwertigen Ölen. Mit kräftigen, rhythmischen Bewegungen werden Muskulatur und Gewebe angeregt – für ein Gefühl von Leichtigkeit, Entspannung und Frische. Aktuell biete ich die Maderotherapie für den Körper an."
     }
   },
   "about": {

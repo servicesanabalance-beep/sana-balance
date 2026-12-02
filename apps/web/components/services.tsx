@@ -2,11 +2,12 @@
 
 import { useTranslations } from '@/lib/i18n'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Reveal } from '@/components/reveal'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@sana-balance/ui'
 import { useServices } from '@/hooks/use-services'
 
-const services = [
+const services: { key: string; namePrefix: string; image: string; href?: string; isNew?: boolean }[] = [
   {
     key: 'classic',
     namePrefix: 'klassische massage',
@@ -26,6 +27,13 @@ const services = [
     key: 'sport',
     namePrefix: 'sportmassage',
     image: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop'
+  },
+  {
+    key: 'madero',
+    namePrefix: 'maderotherapie',
+    image: '/maderotherapie/behandlung-werkzeuge.jpg',
+    href: '/maderotherapie',
+    isNew: true,
   },
 ]
 
@@ -82,6 +90,11 @@ export function Services() {
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
+                    {service.isNew && (
+                      <div className="absolute top-4 left-4 rounded-full bg-[#C9A87C] text-white text-xs font-semibold uppercase tracking-wider px-4 py-1.5 shadow-lg">
+                        Neu
+                      </div>
+                    )}
                     {priceLines && (
                       <div className="absolute bottom-4 right-4 rounded-3xl bg-white/95 backdrop-blur-sm shadow-xl px-5 py-3 text-right">
                         {priceLines.map((line, lineIndex) => (
@@ -102,6 +115,14 @@ export function Services() {
                   <p className="text-[#8B7355] text-lg leading-relaxed">
                     {t(`${service.key}.description`)}
                   </p>
+                  {service.href && (
+                    <Link
+                      href={service.href}
+                      className="inline-block mt-5 font-semibold text-[#6B5744] underline decoration-[#C9A87C] decoration-2 underline-offset-4 hover:text-[#C9A87C] transition-colors"
+                    >
+                      Mehr erfahren →
+                    </Link>
+                  )}
                 </Reveal>
               </div>
             )
