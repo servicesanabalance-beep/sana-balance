@@ -57,7 +57,7 @@ export function Header() {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8">
             <a href="/#about" onClick={scrollToSection('about')} className="text-sana-brown hover:text-sana-brown-dark transition-colors cursor-pointer">
               {t('aboutUs')}
             </a>
@@ -66,6 +66,9 @@ export function Header() {
             </a>
             <Link href="/unternehmen" className="text-sana-brown hover:text-sana-brown-dark transition-colors">
               Für Unternehmen
+            </Link>
+            <Link href="/maderotherapie" className="text-sana-brown hover:text-sana-brown-dark transition-colors">
+              {t('maderotherapy')}
             </Link>
             <Link href="/arosa" className="text-sana-brown hover:text-sana-brown-dark transition-colors">
               {t('arosa')}
@@ -78,7 +81,7 @@ export function Header() {
             </Button>
           </nav>
 
-          <div className="md:hidden flex items-center gap-2">
+          <div className="lg:hidden flex items-center gap-2">
             <Link
               href="/booking"
               className="bg-sana-brown hover:bg-sana-brown-dark text-white text-sm font-medium px-4 py-2 rounded-full transition-colors whitespace-nowrap"
@@ -96,7 +99,7 @@ export function Header() {
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden py-4 border-t border-sana-beige">
+          <div className="lg:hidden py-4 border-t border-sana-beige">
             <nav className="flex flex-col gap-4">
               <a href="/#about" onClick={scrollToSection('about')} className="text-sana-brown hover:text-sana-brown-dark transition-colors">
                 {t('aboutUs')}
@@ -106,6 +109,9 @@ export function Header() {
               </a>
               <Link href="/unternehmen" onClick={closeMenu} className="text-sana-brown hover:text-sana-brown-dark transition-colors">
                 Für Unternehmen
+              </Link>
+              <Link href="/maderotherapie" onClick={closeMenu} className="text-sana-brown hover:text-sana-brown-dark transition-colors">
+                {t('maderotherapy')}
               </Link>
               <Link href="/arosa" onClick={closeMenu} className="text-sana-brown hover:text-sana-brown-dark transition-colors">
                 {t('arosa')}
