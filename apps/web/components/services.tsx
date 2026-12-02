@@ -79,8 +79,17 @@ export function Services() {
                 key={service.key}
                 className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${
                   index % 2 === 0 ? '' : 'lg:grid-flow-dense'
+                } ${
+                  service.isNew
+                    ? 'relative rounded-[2rem] border-2 border-[#C9A87C] bg-gradient-to-br from-[#FBF7F1] via-[#F5EBDD] to-[#EBDCC6] p-6 pt-12 md:p-10 md:pt-14 shadow-2xl ring-4 ring-[#C9A87C]/15'
+                    : ''
                 }`}
               >
+                {service.isNew && (
+                  <div className="absolute -top-4 left-1/2 -translate-x-1/2 lg:col-span-2 whitespace-nowrap rounded-full bg-[#6B5744] text-[#F5E9D6] text-xs md:text-sm font-semibold uppercase tracking-[0.2em] px-6 py-2 shadow-lg border border-[#C9A87C]">
+                    ✦ Besondere Behandlung · Neu ✦
+                  </div>
+                )}
                 {/* Image */}
                 <Reveal from={index % 2 === 0 ? 'left' : 'right'} className={`${index % 2 === 0 ? 'order-2 lg:order-1' : 'order-2 lg:order-2'}`}>
                   <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-2 border-[#E8DDD3] shadow-xl group">
@@ -90,11 +99,7 @@ export function Services() {
                       fill
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    {service.isNew && (
-                      <div className="absolute top-4 left-4 rounded-full bg-[#C9A87C] text-white text-xs font-semibold uppercase tracking-wider px-4 py-1.5 shadow-lg">
-                        Neu
-                      </div>
-                    )}
+                    
                     {priceLines && (
                       <div className="absolute bottom-4 right-4 rounded-3xl bg-white/95 backdrop-blur-sm shadow-xl px-5 py-3 text-right">
                         {priceLines.map((line, lineIndex) => (
