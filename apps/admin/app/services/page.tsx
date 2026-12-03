@@ -9,17 +9,22 @@ import { createClient } from '@/lib/supabase/client'
 const IMAGE_BUCKET = 'service-images'
 const MAX_IMAGE_SIDE = 1600
 
-/** Downscale + re-encode in the browser so uploads stay small (~100-300 KB). */
-async function compressImage(file: File): Promise<Blob> {
+/** Downscale + convert to WebP in the browser so uploads stay small (~50-200 KB). Falls back to JPEG. */
+async function compressImage(file: File): Promise<{ blob: Blob; ext: 'webp' | 'jpg'; type: string }> {
   const bitmap = await createImageBitmap(file)
   const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height))
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(bitmap.width * scale)
   canvas.height = Math.round(bitmap.height * scale)
   canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Bild konnte nicht verarbeitet werden'))), 'image/jpeg', 0.82),
-  )
+  const toBlob = (type: string) =>
+    new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, type, 0.82))
+
+  const webp = await toBlob('image/webp')
+  if (webp && webp.type === 'image/webp') return { blob: webp, ext: 'webp', type: 'image/webp' }
+  const jpeg = await toBlob('image/jpeg')
+  if (!jpeg) throw new Error('Bild konnte nicht verarbeitet werden')
+  return { blob: jpeg, ext: 'jpg', type: 'image/jpeg' }
 }
 
 export default function ServicesPage() {
@@ -178,11 +183,11 @@ export default function ServicesPage() {
     }
     setUploading(true)
     try {
-      const blob = await compressImage(file)
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
+      const { blob, ext, type } = await compressImage(file)
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
       const { error } = await supabase.storage
         .from(IMAGE_BUCKET)
-        .upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' })
+        .upload(path, blob, { contentType: type, cacheControl: '31536000' })
       if (error) throw error
       const { data } = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(path)
       setFormData((f) => ({ ...f, image_url: data.publicUrl }))
