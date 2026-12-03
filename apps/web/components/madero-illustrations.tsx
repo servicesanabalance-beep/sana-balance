@@ -8,38 +8,6 @@ const stroke = {
   strokeLinejoin: 'round' as const,
 }
 
-export function ColombiaMap({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 200 240" role="img" aria-label="Stilisierte Karte von Kolumbien mit Bogotá, Cali und Medellín" className={className}>
-      <path
-        {...stroke}
-        fill="currentColor"
-        fillOpacity={0.08}
-        d="M52,52 L62,30 L82,22 L100,28 L122,18 L140,8 L148,22 L136,40 L150,62 L176,78 L174,100 L150,108 L168,128 L160,150 L172,176 L160,200 L150,220 L128,216 L118,190 L96,182 L80,160 L52,150 L44,126 L30,112 L40,92 L36,72 Z"
-      />
-      {/* rivers */}
-      <path {...stroke} strokeWidth={1.2} strokeDasharray="3 4" d="M92,40 C98,70 90,100 96,130 M96,130 C110,140 125,150 150,150" />
-      {[
-        { x: 98, y: 118, l: 'Bogotá', big: true },
-        { x: 64, y: 128, l: 'Cali' },
-        { x: 78, y: 86, l: 'Medellín' },
-        { x: 88, y: 36, l: 'Cartagena' },
-      ].map((c) => (
-        <g key={c.l}>
-          <circle cx={c.x} cy={c.y} r={c.big ? 5 : 3.5} fill="currentColor" />
-          {c.big && <circle cx={c.x} cy={c.y} r={10} fill="none" stroke="currentColor" strokeWidth={1.2} />}
-          <text x={c.x + 9} y={c.y + 4} fontSize={11} fill="currentColor" fontFamily="serif" fontStyle="italic">
-            {c.l}
-          </text>
-        </g>
-      ))}
-      <text x={92} y={176} fontSize={13} letterSpacing={4} fill="currentColor" fontFamily="serif">
-        COLOMBIA
-      </text>
-    </svg>
-  )
-}
-
 export function WoodTools({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 240 120" role="img" aria-label="Holzinstrumente der Maderotherapie: Rolle und Becher" className={className}>

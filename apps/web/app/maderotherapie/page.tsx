@@ -9,7 +9,7 @@ import { Reveal } from '@/components/reveal'
 import { ZoomImage } from '@/components/zoom-image'
 import { MaderoPrices } from '@/components/madero-prices'
 import { Button } from '@sana-balance/ui'
-import { ColombiaMap, WoodTools, BodyFlow } from '@/components/madero-illustrations'
+import { WoodTools, BodyFlow } from '@/components/madero-illustrations'
 import { Leaf, Hand, Sparkles, Droplets } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -129,7 +129,14 @@ export default function MaderotherapiePage() {
           <div className="container-sana max-w-5xl grid md:grid-cols-2 gap-10 items-center">
             <Reveal from="left">
               <div className="relative rounded-3xl border-2 border-sana-beige bg-white p-6 shadow-md text-sana-brown">
-                <ColombiaMap className="w-full max-w-xs mx-auto h-auto" />
+                <ZoomImage
+                  src="/maderotherapie/kolumbien-karte.jpg"
+                  alt="Karte von Kolumbien, dem Ursprungsland der Maderotherapie"
+                  width={1400}
+                  height={1146}
+                  sizes="(min-width: 768px) 480px, 100vw"
+                  className="w-full h-auto"
+                />
                 <WoodTools className="w-40 h-auto mx-auto mt-2 opacity-80" />
               </div>
             </Reveal>
