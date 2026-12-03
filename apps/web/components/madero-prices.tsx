@@ -2,17 +2,19 @@
 
 import { useServices } from '@/hooks/use-services'
 
-/** Madero prices straight from the services table (rows starting with "Maderotherapie"). */
+// Shown until the services table contains Maderotherapie rows (DB values win once present).
+const FALLBACK_ROWS = [
+  { id: 'fallback-50', name_de: 'Maderotherapie Bauch, Beine & Po', duration_minutes: 50, price_eur: 90 },
+  { id: 'fallback-75', name_de: 'Maderotherapie Ganzkörper', duration_minutes: 75, price_eur: 130 },
+]
+
+/** Madero prices from the services table (rows starting with "Maderotherapie"). */
 export function MaderoPrices() {
-  const { data, isLoading } = useServices()
-  const rows = (data ?? [])
+  const { data } = useServices()
+  const dbRows = (data ?? [])
     .filter((s) => s.name_de.trim().toLowerCase().startsWith('maderotherapie'))
     .sort((a, b) => a.duration_minutes - b.duration_minutes)
-
-  if (isLoading) return <p className="text-sana-brown">Preise werden geladen …</p>
-  if (rows.length === 0) {
-    return <p className="text-sana-brown">Preise erhalten Sie gerne auf Anfrage.</p>
-  }
+  const rows = dbRows.length > 0 ? dbRows : FALLBACK_ROWS
 
   return (
     <ul className="divide-y divide-sana-beige rounded-2xl border-2 border-sana-beige bg-white shadow-md overflow-hidden">

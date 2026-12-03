@@ -7,7 +7,7 @@ import { Reveal } from '@/components/reveal'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@sana-balance/ui'
 import { useServices } from '@/hooks/use-services'
 
-const services: { key: string; namePrefix: string; image: string; href?: string; isNew?: boolean }[] = [
+const services: { key: string; namePrefix: string; image: string; href?: string; isNew?: boolean; fallbackLines?: string[] }[] = [
   {
     key: 'classic',
     namePrefix: 'klassische massage',
@@ -34,6 +34,7 @@ const services: { key: string; namePrefix: string; image: string; href?: string;
     image: '/maderotherapie/behandlung-werkzeuge.jpg',
     href: '/maderotherapie',
     isNew: true,
+    fallbackLines: ['50 Min. – 90 CHF', '75 Min. – 130 CHF'],
   },
 ]
 
@@ -72,7 +73,7 @@ export function Services() {
 
         <div className="space-y-20 max-w-6xl mx-auto">
           {services.map((service, index) => {
-            const priceLines = priceLinesFor(dbServices ?? [], service.namePrefix)
+            const priceLines = priceLinesFor(dbServices ?? [], service.namePrefix) ?? service.fallbackLines ?? null
 
             return (
               <div
