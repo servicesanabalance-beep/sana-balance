@@ -11,6 +11,16 @@ const defaultImages = [
   'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop',
 ]
 
+function imageFor(name: string, index: number) {
+  const n = name.trim().toLowerCase()
+  if (n.startsWith('maderotherapie')) {
+    return n.includes('ganzk')
+      ? '/maderotherapie/maderotherapie-ganzkoerper.jpg'
+      : '/maderotherapie/maderotherapie-bauch-beine-po.jpg'
+  }
+  return defaultImages[index % defaultImages.length]
+}
+
 interface ServiceSelectionProps {
   onSelect: (service: any) => void
 }
@@ -42,7 +52,7 @@ export function ServiceSelection({ onSelect }: ServiceSelectionProps) {
         description: service.description_de,
         duration: service.duration_minutes,
         price: service.price_eur,
-        image: defaultImages[index % defaultImages.length],
+        image: imageFor(service.name_de ?? '', index),
       }))
 
       setServices(servicesWithImages)
