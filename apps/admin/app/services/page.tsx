@@ -2,9 +2,25 @@
 
 import { useState, useEffect } from 'react'
 import { Card, CardHeader, CardTitle, CardContent, Button, Input } from '@sana-balance/ui'
-import { Plus, Edit, Trash2 } from 'lucide-react'
+import { Plus, Edit, Trash2, ImagePlus, X } from 'lucide-react'
 import { BackButton } from '@/components/back-button'
 import { createClient } from '@/lib/supabase/client'
+
+const IMAGE_BUCKET = 'service-images'
+const MAX_IMAGE_SIDE = 1600
+
+/** Downscale + re-encode in the browser so uploads stay small (~100-300 KB). */
+async function compressImage(file: File): Promise<Blob> {
+  const bitmap = await createImageBitmap(file)
+  const scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(bitmap.width, bitmap.height))
+  const canvas = document.createElement('canvas')
+  canvas.width = Math.round(bitmap.width * scale)
+  canvas.height = Math.round(bitmap.height * scale)
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+  return new Promise((resolve, reject) =>
+    canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Bild konnte nicht verarbeitet werden'))), 'image/jpeg', 0.82),
+  )
+}
 
 export default function ServicesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -17,7 +33,9 @@ export default function ServicesPage() {
     duration: 60,
     price: 120,
     is_active: true,
+    image_url: '' as string,
   })
+  const [uploading, setUploading] = useState(false)
 
   const supabase = createClient()
 
@@ -57,6 +75,7 @@ export default function ServicesPage() {
         duration_minutes: formData.duration,
         price_eur: formData.price,
         is_active: formData.is_active,
+        image_url: formData.image_url || null,
       }
 
       console.log('Saving service data:', serviceData)
@@ -102,6 +121,7 @@ export default function ServicesPage() {
         duration: 60,
         price: 120,
         is_active: true,
+        image_url: '',
       })
     } catch (error: any) {
       console.error('Error saving service:', error)
@@ -129,6 +149,32 @@ export default function ServicesPage() {
     }
   }
 
+  async function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0]
+    e.target.value = ''
+    if (!file) return
+    if (!file.type.startsWith('image/')) {
+      alert('Bitte wählen Sie eine Bilddatei (JPG, PNG, WebP).')
+      return
+    }
+    setUploading(true)
+    try {
+      const blob = await compressImage(file)
+      const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`
+      const { error } = await supabase.storage
+        .from(IMAGE_BUCKET)
+        .upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' })
+      if (error) throw error
+      const { data } = supabase.storage.from(IMAGE_BUCKET).getPublicUrl(path)
+      setFormData((f) => ({ ...f, image_url: data.publicUrl }))
+    } catch (error: any) {
+      console.error('Upload error:', error)
+      alert(`Fehler beim Hochladen des Bildes: ${error?.message || 'Unbekannter Fehler'}`)
+    } finally {
+      setUploading(false)
+    }
+  }
+
   function openEditModal(service: any) {
     setEditingService(service)
     setFormData({
@@ -137,6 +183,7 @@ export default function ServicesPage() {
       duration: service.duration_minutes,
       price: service.price_eur,
       is_active: service.is_active,
+      image_url: service.image_url ?? '',
     })
     setIsModalOpen(true)
   }
@@ -149,6 +196,7 @@ export default function ServicesPage() {
       duration: 60,
       price: 120,
       is_active: true,
+      image_url: '',
     })
     setIsModalOpen(true)
   }
@@ -182,7 +230,10 @@ export default function ServicesPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {services.map((service) => (
-              <Card key={service.id} className="bg-gradient-to-br from-[#6B5744] to-[#8B7355] border-none">
+              <Card key={service.id} className="bg-gradient-to-br from-[#6B5744] to-[#8B7355] border-none overflow-hidden">
+                {service.image_url && (
+                  <img src={service.image_url} alt={service.name_de} className="h-40 w-full object-cover" />
+                )}
                 <CardHeader>
                   <div className="flex items-start justify-between">
                     <div>
@@ -303,6 +354,36 @@ export default function ServicesPage() {
                         required
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-sm font-medium text-gray-800 dark:text-gray-100 mb-2">
+                      Bild (optional)
+                    </label>
+                    {formData.image_url ? (
+                      <div className="relative w-full max-w-xs">
+                        <img
+                          src={formData.image_url}
+                          alt="Vorschau"
+                          className="h-40 w-full rounded-lg object-cover border border-gray-300"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => setFormData({ ...formData, image_url: '' })}
+                          className="absolute top-2 right-2 rounded-full bg-black/60 p-1.5 text-white hover:bg-black/80"
+                          aria-label="Bild entfernen"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                    ) : (
+                      <label className="flex h-32 w-full max-w-xs cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:border-amber-500">
+                        <ImagePlus className="h-6 w-6" />
+                        <span className="text-sm">{uploading ? 'Wird hochgeladen …' : 'Bild auswählen'}</span>
+                        <input type="file" accept="image/*" className="hidden" onChange={handleImageChange} disabled={uploading} />
+                      </label>
+                    )}
+                    <p className="mt-1 text-xs text-gray-500">Ohne Bild wird ein Standardbild verwendet.</p>
                   </div>
 
                   <div className="flex items-center gap-2">

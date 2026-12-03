@@ -52,7 +52,7 @@ export function ServiceSelection({ onSelect }: ServiceSelectionProps) {
         description: service.description_de,
         duration: service.duration_minutes,
         price: service.price_eur,
-        image: imageFor(service.name_de ?? '', index),
+        image: service.image_url || imageFor(service.name_de ?? '', index),
       }))
 
       setServices(servicesWithImages)
