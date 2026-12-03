@@ -149,6 +149,25 @@ export default function ServicesPage() {
     }
   }
 
+  function closeModal() {
+    setIsModalOpen(false)
+    setEditingService(null)
+  }
+
+  useEffect(() => {
+    if (!isModalOpen) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeModal()
+    }
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [isModalOpen])
+
   async function handleImageChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = ''
@@ -288,14 +307,29 @@ export default function ServicesPage() {
 
         {/* Add/Edit Modal */}
         {isModalOpen && (
-          <div className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <Card className="w-full max-w-2xl bg-white dark:bg-gray-800 shadow-2xl">
-              <CardHeader className="bg-gradient-to-r from-[#6B5744] to-[#8B7355] text-white">
-                <CardTitle className="text-white">
-                  {editingService ? 'Service bearbeiten' : 'Neuer Service'}
-                </CardTitle>
+          <div
+            className="fixed inset-0 bg-black/70 backdrop-blur-sm flex items-center justify-center z-50 p-2 sm:p-4"
+            onMouseDown={(e) => {
+              if (e.target === e.currentTarget) closeModal()
+            }}
+          >
+            <Card className="w-full max-w-2xl max-h-[92dvh] flex flex-col overflow-hidden bg-white dark:bg-gray-800 shadow-2xl">
+              <CardHeader className="shrink-0 bg-gradient-to-r from-[#6B5744] to-[#8B7355] text-white">
+                <div className="flex items-center justify-between gap-4">
+                  <CardTitle className="text-white">
+                    {editingService ? 'Service bearbeiten' : 'Neuer Service'}
+                  </CardTitle>
+                  <button
+                    type="button"
+                    onClick={closeModal}
+                    aria-label="Schliessen"
+                    className="shrink-0 rounded-full bg-white/15 p-2 text-white hover:bg-white/25"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
               </CardHeader>
-              <CardContent className="p-6">
+              <CardContent className="flex-1 min-h-0 overflow-y-auto overscroll-contain p-4 sm:p-6">
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-gray-800 dark:text-gray-100 mb-2">
@@ -325,7 +359,7 @@ export default function ServicesPage() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-medium text-gray-800 dark:text-gray-100 mb-2">
                         Dauer (Minuten)
@@ -399,7 +433,7 @@ export default function ServicesPage() {
                     </label>
                   </div>
 
-                  <div className="flex gap-3 pt-4">
+                  <div className="sticky bottom-0 -mx-4 sm:-mx-6 -mb-4 sm:-mb-6 flex flex-wrap gap-3 border-t border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 px-4 sm:px-6 py-4">
                     <Button 
                       type="submit" 
                       className="px-6 py-2 bg-[#C9A87C] hover:bg-[#B8976B] text-white flex items-center justify-center gap-2"
@@ -410,10 +444,7 @@ export default function ServicesPage() {
                       type="button"
                       variant="outline"
                       className="px-6 py-2 flex items-center justify-center gap-2"
-                      onClick={() => {
-                        setIsModalOpen(false)
-                        setEditingService(null)
-                      }}
+                      onClick={closeModal}
                     >
                       Abbrechen
                     </Button>
