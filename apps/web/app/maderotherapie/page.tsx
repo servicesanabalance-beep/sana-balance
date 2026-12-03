@@ -9,7 +9,7 @@ import { Reveal } from '@/components/reveal'
 import { ZoomImage } from '@/components/zoom-image'
 import { MaderoPrices } from '@/components/madero-prices'
 import { Button } from '@sana-balance/ui'
-import { WoodTools, BodyFlow } from '@/components/madero-illustrations'
+import { WoodTools } from '@/components/madero-illustrations'
 import { Leaf, Hand, Sparkles, Droplets } from 'lucide-react'
 
 export const metadata: Metadata = {
@@ -171,8 +171,15 @@ export default function MaderotherapiePage() {
               <p className="text-sm text-sana-brown mt-6">Das Empfinden ist individuell; Ergebnisse können nicht garantiert werden.</p>
             </Reveal>
             <Reveal from="right" delay={120}>
-              <div className="text-sana-brown mx-auto w-44 md:w-56">
-                <BodyFlow className="w-full h-auto" />
+              <div className="mx-auto w-48 md:w-64">
+                <ZoomImage
+                  src="/maderotherapie/koerper-silhouette.jpg"
+                  alt="Körpersilhouette mit Bewegungsrichtungen der Behandlung"
+                  width={933}
+                  height={1400}
+                  sizes="(min-width: 768px) 256px, 192px"
+                  className="w-full h-auto"
+                />
               </div>
             </Reveal>
           </div>
