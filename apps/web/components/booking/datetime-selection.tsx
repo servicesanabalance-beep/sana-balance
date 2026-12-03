@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Calendar, Button } from '@sana-balance/ui'
-import { format, startOfDay, endOfDay } from 'date-fns'
+import { format, startOfDay, endOfDay, isSameDay } from 'date-fns'
 import { de } from 'date-fns/locale'
 import { Clock } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
@@ -27,7 +27,35 @@ export function DateTimeSelection({ service, onSelect, onBack }: DateTimeSelecti
   const [availableSlots, setAvailableSlots] = useState<TimeSlot[]>([])
   const [loading, setLoading] = useState(false)
 
+  const [freeDays, setFreeDays] = useState<Date[]>([])
+
   const supabase = createClient()
+
+  // Load all upcoming free slots once, so days with free appointments can be highlighted.
+  useEffect(() => {
+    async function fetchFreeDays() {
+      try {
+        const { data, error } = await supabase
+          .from('availability')
+          .select('start_time')
+          .eq('is_booked', false)
+          .gte('start_time', new Date().toISOString())
+          .order('start_time')
+          .limit(1000)
+
+        if (error) throw error
+        const unique = new Map<string, Date>()
+        for (const row of data || []) {
+          const d = startOfDay(new Date(row.start_time))
+          unique.set(format(d, 'yyyy-MM-dd'), d)
+        }
+        setFreeDays(Array.from(unique.values()))
+      } catch (error) {
+        console.error('Error fetching free days:', error)
+      }
+    }
+    fetchFreeDays()
+  }, [])
 
   useEffect(() => {
     if (selectedDate) {
@@ -102,7 +130,27 @@ export function DateTimeSelection({ service, onSelect, onBack }: DateTimeSelecti
             onSelect={setSelectedDate}
             disabled={disabledDays}
             locale={de}
+            modifiers={{
+              free: (day: Date) =>
+                freeDays.some((d) => isSameDay(d, day)) && !(selectedDate && isSameDay(day, selectedDate)),
+            }}
+            modifiersStyles={{
+              free: {
+                backgroundColor: '#EBDCC6',
+                color: '#4A3B2C',
+                fontWeight: 700,
+                borderRadius: '9999px',
+                boxShadow: 'inset 0 0 0 2px #C9A87C',
+              },
+            }}
           />
+        </div>
+        <div className="mt-4 flex items-center justify-center gap-2 text-sm text-sana-brown">
+          <span
+            aria-hidden="true"
+            className="inline-block h-4 w-4 rounded-full bg-[#EBDCC6] ring-2 ring-inset ring-[#C9A87C]"
+          />
+          <span>Hervorgehobene Tage = freie Termine</span>
         </div>
       </div>
 
