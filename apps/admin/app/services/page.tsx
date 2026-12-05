@@ -148,9 +148,18 @@ export default function ServicesPage() {
 
       // Refresh services list
       await fetchServices()
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error deleting service:', error)
-      alert('Fehler beim Löschen des Services')
+      // 23503 = foreign key violation: the service still has appointments → deactivate instead.
+      if (error?.code === '23503') {
+        const { error: deactivateError } = await supabase.from('services').update({ is_active: false }).eq('id', id)
+        if (!deactivateError) {
+          await fetchServices()
+          alert('Dieser Service hat noch Termine und kann nicht gelöscht werden. Er wurde stattdessen deaktiviert (für Kunden nicht mehr sichtbar).')
+          return
+        }
+      }
+      alert(`Fehler beim Löschen des Services${error?.message ? `: ${error.message}` : ''}`)
     }
   }
 
