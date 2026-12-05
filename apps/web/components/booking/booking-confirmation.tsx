@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Button, Card, CardHeader, CardTitle, CardContent } from '@sana-balance/ui'
 import { format } from 'date-fns'
 import { de } from 'date-fns/locale'
-import { Calendar, Clock, CheckCircle, Download, CreditCard } from 'lucide-react'
+import { Calendar, Clock, CheckCircle, Download } from 'lucide-react'
 import { generateIcsContent, downloadIcsFile } from '@/utils/calendar'
 
 interface BookingConfirmationProps {
@@ -23,36 +23,28 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
-  const [isPaying, setIsPaying] = useState(false)
   const [payMethod, setPayMethod] = useState<'onsite' | 'online'>('onsite')
-  const [payError, setPayError] = useState<string | null>(null)
 
-  /** Opens Stripe Checkout. Returns true when the browser is being redirected. */
-  const startPayment = async (): Promise<boolean> => {
-    setIsPaying(true)
-    setPayError(null)
-    try {
-      const res = await fetch('/api/stripe/checkout', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          serviceId: service.id,
-          clientName: `${firstName.trim()} ${lastName.trim()}`.trim(),
-          clientEmail: email.trim(),
-          clientPhone: phone.trim(),
-          date: format(date, 'dd.MM.yyyy'),
-          time,
-        }),
-      })
-      const data = await res.json()
-      if (!res.ok || !data.url) throw new Error(data.error || 'Zahlung konnte nicht gestartet werden')
-      window.location.href = data.url
-      return true
-    } catch (err: any) {
-      setPayError(err.message || 'Zahlung konnte nicht gestartet werden')
-      setIsPaying(false)
-      return false
-    }
+  /**
+   * Online payment: the server reserves the slot for a limited time and opens Stripe Checkout.
+   * The appointment is only confirmed once the payment succeeded.
+   */
+  const startOnlineBooking = async (): Promise<void> => {
+    const res = await fetch('/api/booking/online', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        serviceId: service.id,
+        availabilityId,
+        firstName: firstName.trim(),
+        lastName: lastName.trim(),
+        email: email.trim(),
+        phone: phone.trim(),
+      }),
+    })
+    const data = await res.json()
+    if (!res.ok || !data.url) throw new Error(data.error || 'Zahlung konnte nicht gestartet werden')
+    window.location.href = data.url
   }
 
   const handleConfirm = async (e: React.FormEvent) => {
@@ -61,6 +53,11 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
     setError(null)
 
     try {
+      if (payMethod === 'online') {
+        await startOnlineBooking()
+        return // browser is being redirected to Stripe; keep the loading state
+      }
+
       const { createClient } = await import('@/lib/supabase/client')
       const supabase = createClient()
 
@@ -119,9 +116,6 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
       } catch (emailError) {
         console.error('❌ Failed to send email:', emailError)
       }
-
-      // Booking is saved. If the client chose to pay online, continue straight to Stripe.
-      if (payMethod === 'online' && (await startPayment())) return
 
       setIsConfirmed(true)
     } catch (err: any) {
@@ -201,22 +195,9 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
           </CardContent>
         </Card>
         <div className="flex flex-col gap-3 max-w-md mx-auto">
-          {payMethod === 'online' ? (
-            <>
-              <p className="text-sm text-[#6B5744] text-center">
-                Ihr Termin ist gebucht, die Online-Zahlung wurde noch nicht abgeschlossen.
-              </p>
-              <Button onClick={startPayment} disabled={isPaying} className="w-full">
-                <CreditCard className="h-4 w-4 mr-2" />
-                {isPaying ? 'Weiterleitung …' : `Jetzt online bezahlen (${service.price} CHF)`}
-              </Button>
-              {payError && <p className="text-sm text-red-600 text-center">{payError}</p>}
-            </>
-          ) : (
-            <p className="text-sm text-[#6B5744] text-center bg-[#F5EBDD] rounded-lg p-3">
-              <strong>Bezahlung:</strong> vor Ort in der Praxis.
-            </p>
-          )}
+          <p className="text-sm text-[#6B5744] text-center bg-[#F5EBDD] rounded-lg p-3">
+            <strong>Bezahlung:</strong> vor Ort in der Praxis.
+          </p>
           <Button onClick={handleDownloadCalendar} variant="outline" className="w-full">
             <Download className="h-4 w-4 mr-2" />
             Zum Kalender hinzufügen
@@ -339,7 +320,7 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
           <CardContent className="space-y-3">
             {([
               { value: 'onsite', title: 'Vor Ort in der Praxis bezahlen', hint: 'Bar oder nach Absprache beim Termin.' },
-              { value: 'online', title: 'Jetzt online bezahlen', hint: 'Sicher per Karte (TWINT, sofern verfügbar). Rechnung per E-Mail.' },
+              { value: 'online', title: 'Jetzt online bezahlen', hint: 'Sicher per Karte, TWINT, Apple Pay oder Google Pay. Ihr Termin wird während der Zahlung ca. 30 Minuten für Sie reserviert.' },
             ] as const).map((opt) => (
               <label
                 key={opt.value}

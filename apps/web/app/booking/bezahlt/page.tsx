@@ -18,7 +18,7 @@ export default async function BezahltPage({ searchParams }: { searchParams: Prom
           <h1 className="text-3xl font-serif font-semibold text-sana-brown-dark mb-3">Vielen Dank für Ihre Zahlung!</h1>
           <p className="text-sana-brown mb-8">
             {isVoucher
-              ? 'Ihre Zahlung ist eingegangen. Wir melden uns in Kürze bei Ihnen, um den Gutschein zu übergeben und einen Termin zu vereinbaren. Die Rechnung erhalten Sie per E-Mail.'
+              ? 'Ihre Zahlung ist eingegangen. Wir melden uns in Kürze bei Ihnen, um den Gutschein zu übergeben und einen Termin zu vereinbaren. Die Gutschein-Nummer und die Rechnung erhalten Sie per E-Mail.'
               : 'Ihre Zahlung ist eingegangen. Eine Zahlungsbestätigung und die Rechnung erhalten Sie per E-Mail.'}
           </p>
           <Button asChild size="lg">

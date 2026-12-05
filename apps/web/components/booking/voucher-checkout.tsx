@@ -17,6 +17,7 @@ export function VoucherCheckout({ service, onBack }: VoucherCheckoutProps) {
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [recipient, setRecipient] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -34,6 +35,7 @@ export function VoucherCheckout({ service, onBack }: VoucherCheckoutProps) {
           clientName: `${firstName.trim()} ${lastName.trim()}`.trim(),
           clientEmail: email.trim(),
           clientPhone: phone.trim(),
+          recipientName: recipient.trim(),
         }),
       })
       const data = await res.json()
@@ -95,6 +97,17 @@ export function VoucherCheckout({ service, onBack }: VoucherCheckoutProps) {
             <div>
               <label className="block text-sm font-medium text-[#6B5744] mb-1">Telefon *</label>
               <input type="tel" required value={phone} onChange={(e) => setPhone(e.target.value)} className={inputClass} />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-[#6B5744] mb-1">Für wen ist der Gutschein? (optional)</label>
+              <input
+                type="text"
+                value={recipient}
+                onChange={(e) => setRecipient(e.target.value)}
+                placeholder="Vor- und Nachname der beschenkten Person"
+                maxLength={120}
+                className={inputClass}
+              />
             </div>
           </CardContent>
         </Card>

@@ -20,6 +20,8 @@ interface Appointment {
   guest_last_name: string | null
   guest_email: string | null
   guest_phone: string | null
+  payment_method?: string | null
+  payment_status?: string | null
   profiles: {
     first_name: string
     last_name: string
@@ -516,6 +518,22 @@ export default function AppointmentsPage() {
                             >
                               {apt.status === 'confirmed' ? 'Bestätigt' : apt.status === 'cancelled' ? 'Storniert' : 'Ausstehend'}
                             </span>
+                            {apt.payment_method === 'online' && (
+                              <span
+                                className={`ml-2 px-2 py-0.5 rounded text-xs font-medium ${
+                                  apt.payment_status === 'paid'
+                                    ? 'bg-emerald-100 text-emerald-800'
+                                    : 'bg-orange-100 text-orange-800'
+                                }`}
+                              >
+                                {apt.payment_status === 'paid' ? 'Online bezahlt' : 'Wartet auf Zahlung'}
+                              </span>
+                            )}
+                            {apt.payment_method !== 'online' && (
+                              <span className="ml-2 px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-700">
+                                Vor Ort
+                              </span>
+                            )}
                           </td>
                           <td className="py-3 px-4">
                             <div className="flex flex-wrap gap-2">

@@ -9,6 +9,7 @@ import {
   Calendar, 
   Briefcase, 
   Clock, 
+  Gift,
   Menu, 
   X,
   ChevronLeft,
@@ -79,6 +80,7 @@ export function Sidebar() {
     { href: '/appointments', icon: Calendar, label: 'Termine' },
     { href: '/services', icon: Briefcase, label: 'Services' },
     { href: '/availability', icon: Clock, label: 'Verfügbarkeit' },
+    { href: '/gutscheine', icon: Gift, label: 'Gutscheine' },
   ]
 
   const sidebarWidth = isCollapsed && !isHovered ? 'w-20' : 'w-64'

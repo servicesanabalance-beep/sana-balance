@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { createClient } from '@supabase/supabase-js'
 
-// Creates a Stripe Checkout Session (appointment payment or voucher purchase).
+// Creates a Stripe Checkout Session for a VOUCHER purchase (no date, paid online directly).
+// Appointment payments go through /api/booking/online, which also reserves the slot.
 // The amount is read from the database (never trusted from the browser).
 export async function POST(request: Request) {
   const secretKey = process.env.STRIPE_SECRET_KEY
@@ -15,8 +16,11 @@ export async function POST(request: Request) {
   if (!Number.isInteger(id)) {
     return NextResponse.json({ error: 'Invalid service' }, { status: 400 })
   }
-  const isVoucher = body.kind === 'voucher'
-  const { clientEmail, clientName, clientPhone, date, time } = body as Record<string, string | undefined>
+  if (body.kind !== 'voucher') {
+    return NextResponse.json({ error: 'Not a voucher' }, { status: 400 })
+  }
+  const isVoucher = true
+  const { clientEmail, clientName, clientPhone, recipientName } = body as Record<string, string | undefined>
 
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -38,11 +42,7 @@ export async function POST(request: Request) {
 
   const stripe = new Stripe(secretKey)
   const origin = new URL(request.url).origin
-  const description = isVoucher
-    ? 'Gutschein – wir melden uns nach der Zahlung zur Terminvereinbarung.'
-    : [date, time].filter(Boolean).join(' · ')
-      ? `Termin: ${[date, time].filter(Boolean).join(' · ')}`
-      : undefined
+  const description = 'Gutschein – wir melden uns nach der Zahlung zur Terminvereinbarung.'
 
   const session = await stripe.checkout.sessions.create({
     mode: 'payment',
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
           unit_amount: Math.round(Number(service.price_eur) * 100),
           product_data: {
             name: service.name_de.trim(),
-            ...(description ? { description } : {}),
+            description,
           },
         },
       },
@@ -62,16 +62,15 @@ export async function POST(request: Request) {
     ...(clientEmail ? { customer_email: clientEmail } : {}),
     invoice_creation: { enabled: true },
     metadata: {
-      kind: isVoucher ? 'voucher' : 'appointment',
+      kind: 'voucher',
       service_id: String(service.id),
       service_name: service.name_de.trim(),
       client_name: clientName ?? '',
       client_phone: clientPhone ?? '',
       client_email: clientEmail ?? '',
-      date: date ?? '',
-      time: time ?? '',
+      recipient_name: (recipientName ?? '').trim().slice(0, 120),
     },
-    success_url: `${origin}/booking/bezahlt?type=${isVoucher ? 'voucher' : 'appointment'}`,
+    success_url: `${origin}/booking/bezahlt?type=voucher`,
     cancel_url: `${origin}/booking`,
   })
 
