@@ -68,6 +68,16 @@ export default function GutscheinePage() {
   const setStatus = (v: Voucher, status: Voucher['status']) =>
     update(v.id, { status, redeemed_at: status === 'redeemed' ? new Date().toISOString() : null })
 
+  async function remove(v: Voucher) {
+    if (!window.confirm(`Gutschein ${v.code} endgültig löschen? Das kann nicht rückgängig gemacht werden.`)) return
+    const { error } = await supabase.from('vouchers').delete().eq('id', v.id)
+    if (error) {
+      alert(`Fehler: ${error.message}`)
+      return
+    }
+    setVouchers((list) => list.filter((x) => x.id !== v.id))
+  }
+
   const editNote = (v: Voucher) => {
     const next = window.prompt('Notiz zum Gutschein', v.notes ?? '')
     if (next !== null) update(v.id, { notes: next.trim() || null })
@@ -212,6 +222,9 @@ export default function GutscheinePage() {
                                 Stornieren
                               </button>
                             )}
+                            <button onClick={() => remove(v)} className="text-red-600 hover:text-red-800">
+                              Löschen
+                            </button>
                           </div>
                         </td>
                       </tr>

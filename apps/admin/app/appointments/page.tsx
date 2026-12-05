@@ -218,15 +218,21 @@ export default function AppointmentsPage() {
   }
 
   async function handleDelete(appointmentId: string) {
-    if (!confirm('Möchten Sie diesen Termin wirklich löschen?')) return
+    if (!confirm('Möchten Sie diesen Termin wirklich löschen? Der Zeitslot wird wieder frei.')) return
 
     try {
-      const { error } = await supabase
+      const { data: removed, error } = await supabase
         .from('appointments')
         .delete()
         .eq('id', appointmentId)
+        .select('availability_id')
 
       if (error) throw error
+
+      // Free the time slot again so it can be booked.
+      for (const row of removed ?? []) {
+        if (row.availability_id) await supabase.from('availability').update({ is_booked: false }).eq('id', row.availability_id)
+      }
       
       // Refresh appointments
       await fetchAppointments()

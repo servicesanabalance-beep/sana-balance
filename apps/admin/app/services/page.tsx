@@ -136,29 +136,26 @@ export default function ServicesPage() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Möchten Sie diesen Service wirklich löschen?')) return
-
     try {
-      const { error } = await supabase
-        .from('services')
-        .delete()
-        .eq('id', id)
+      const { data: apts } = await supabase.from('appointments').select('id, availability_id').eq('service_id', id)
+      const count = apts?.length ?? 0
+      const msg = count
+        ? `Diesen Service wirklich endgültig löschen?\n\nDabei werden auch ${count} zugehörige Termin(e) gelöscht (Zeitslots werden wieder frei). Das kann nicht rückgängig gemacht werden.`
+        : 'Diesen Service wirklich endgültig löschen?'
+      if (!confirm(msg)) return
 
+      if (count) {
+        const { error: aptError } = await supabase.from('appointments').delete().eq('service_id', id)
+        if (aptError) throw aptError
+        const slotIds = (apts ?? []).map((a: any) => a.availability_id).filter(Boolean)
+        if (slotIds.length) await supabase.from('availability').update({ is_booked: false }).in('id', slotIds)
+      }
+
+      const { error } = await supabase.from('services').delete().eq('id', id)
       if (error) throw error
-
-      // Refresh services list
       await fetchServices()
     } catch (error: any) {
       console.error('Error deleting service:', error)
-      // 23503 = foreign key violation: the service still has appointments → deactivate instead.
-      if (error?.code === '23503') {
-        const { error: deactivateError } = await supabase.from('services').update({ is_active: false }).eq('id', id)
-        if (!deactivateError) {
-          await fetchServices()
-          alert('Dieser Service hat noch Termine und kann nicht gelöscht werden. Er wurde stattdessen deaktiviert (für Kunden nicht mehr sichtbar).')
-          return
-        }
-      }
       alert(`Fehler beim Löschen des Services${error?.message ? `: ${error.message}` : ''}`)
     }
   }
