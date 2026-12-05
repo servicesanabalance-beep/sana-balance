@@ -9,8 +9,9 @@ export async function POST(request: Request) {
   if (!secretKey) return NextResponse.json({ error: 'Not configured' }, { status: 503 })
 
   const { appointmentId, token } = await request.json()
-  const id = Number(appointmentId)
-  if (!Number.isInteger(id) || typeof token !== 'string' || !token) {
+  // Appointment ids are UUIDs.
+  const id = String(appointmentId ?? '')
+  if (!/^[0-9a-f-]{36}$/i.test(id) || typeof token !== 'string' || !token) {
     return NextResponse.json({ error: 'Invalid request' }, { status: 400 })
   }
 
