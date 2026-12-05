@@ -8,6 +8,8 @@ import { BookingSteps } from '@/components/booking/booking-steps'
 import { ServiceSelection } from '@/components/booking/service-selection'
 import { DateTimeSelection } from '@/components/booking/datetime-selection'
 import { BookingConfirmation } from '@/components/booking/booking-confirmation'
+import { VoucherCheckout } from '@/components/booking/voucher-checkout'
+import { isVoucherService } from '@/components/booking/voucher'
 
 type BookingStep = 'service' | 'datetime' | 'confirm'
 
@@ -21,7 +23,8 @@ export default function BookingPage() {
 
   const handleServiceSelect = (service: any) => {
     setSelectedService(service)
-    setCurrentStep('datetime')
+    // Vouchers have no date: go straight to contact details + payment.
+    setCurrentStep(isVoucherService(service) ? 'confirm' : 'datetime')
   }
 
   const handleDateTimeSelect = (date: Date, time: string, availabilityId: number) => {
@@ -37,7 +40,7 @@ export default function BookingPage() {
     } else if (currentStep === 'datetime') {
       setCurrentStep('service')
     } else if (currentStep === 'confirm') {
-      setCurrentStep('datetime')
+      setCurrentStep(isVoucherService(selectedService) ? 'service' : 'datetime')
     }
   }
 
@@ -63,6 +66,10 @@ export default function BookingPage() {
               <ServiceSelection onSelect={handleServiceSelect} />
             )}
 
+            {currentStep === 'confirm' && selectedService && isVoucherService(selectedService) && (
+              <VoucherCheckout service={selectedService} onBack={handleBack} />
+            )}
+
             {currentStep === 'datetime' && selectedService && (
               <DateTimeSelection
                 service={selectedService}
@@ -71,7 +78,7 @@ export default function BookingPage() {
               />
             )}
 
-            {currentStep === 'confirm' && selectedService && selectedDate && selectedTime && selectedAvailabilityId && (
+            {currentStep === 'confirm' && selectedService && !isVoucherService(selectedService) && selectedDate && selectedTime && selectedAvailabilityId && (
               <BookingConfirmation
                 service={selectedService}
                 date={selectedDate}
