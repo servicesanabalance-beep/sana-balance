@@ -92,8 +92,12 @@ export async function POST(request: Request) {
     .select('id')
     .single()
   if (insertError || !appointment) {
+    console.error('Online booking: insert failed', insertError)
     await releaseSlot()
-    return NextResponse.json({ error: 'Buchung konnte nicht erstellt werden' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'Buchung konnte nicht erstellt werden', detail: insertError ? `${insertError.code}: ${insertError.message}` : 'no row' },
+      { status: 500 },
+    )
   }
 
   const { date, time } = zurichParts(slot.start_time)
