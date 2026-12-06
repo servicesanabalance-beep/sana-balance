@@ -2,7 +2,8 @@
 
 import { useState, useEffect, useMemo } from 'react'
 import { Card, CardContent } from '@sana-balance/ui'
-import { Search, Gift } from 'lucide-react'
+import { Search, Gift, FileDown } from 'lucide-react'
+import { tableReportPdf, downloadPdf } from '@/lib/pdf-reports'
 import { BackButton } from '@/components/back-button'
 import { createClient } from '@/lib/supabase/client'
 import { format } from 'date-fns'
@@ -83,6 +84,34 @@ export default function GutscheinePage() {
     if (next !== null) update(v.id, { notes: next.trim() || null })
   }
 
+  async function exportPdf() {
+    const total = filtered.reduce((t, v) => t + Number(v.amount_chf), 0)
+    const bytes = await tableReportPdf({
+      title: 'Gutscheine',
+      subtitle: `${filtered.length} Einträge`,
+      columns: [
+        { header: 'Nummer', width: 12 },
+        { header: 'Gekauft', width: 9 },
+        { header: 'Betrag CHF', width: 9, align: 'right' },
+        { header: 'Käufer/in', width: 18 },
+        { header: 'E-Mail', width: 22 },
+        { header: 'Für', width: 14 },
+        { header: 'Status', width: 9 },
+      ],
+      rows: filtered.map((v) => [
+        v.code,
+        format(new Date(v.created_at), 'dd.MM.yyyy'),
+        Number(v.amount_chf).toFixed(2),
+        v.buyer_name,
+        v.buyer_email,
+        v.recipient_name ?? '',
+        STATUS_LABEL[v.status],
+      ]),
+      summary: [`Summe: ${total.toFixed(2)} CHF`, `Davon aktiv (offen): ${filtered.filter((v) => v.status === 'active').reduce((t, v) => t + Number(v.amount_chf), 0).toFixed(2)} CHF`],
+    })
+    downloadPdf(bytes, `SanaBalance-Gutscheine-${format(new Date(), 'yyyy-MM-dd')}.pdf`)
+  }
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     return vouchers.filter((v) => {
@@ -102,6 +131,12 @@ export default function GutscheinePage() {
       <div className="max-w-7xl mx-auto">
         <BackButton href="/dashboard" />
         <div className="mb-8">
+          <button
+            onClick={exportPdf}
+            className="float-right inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 text-gray-800 dark:text-gray-100 hover:bg-gray-50"
+          >
+            <FileDown className="h-4 w-4" /> Liste als PDF
+          </button>
           <h1 className="text-4xl font-serif font-bold text-amber-900 dark:text-amber-50 mb-2 flex items-center gap-3">
             <Gift className="h-8 w-8" /> Gutscheine
           </h1>

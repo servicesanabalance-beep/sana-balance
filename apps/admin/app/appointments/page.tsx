@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from 'react'
 import { Card, CardHeader, CardTitle, CardContent, Button } from '@sana-balance/ui'
-import { Search, Filter, Calendar } from 'lucide-react'
+import { Search, Filter, Calendar, FileDown } from 'lucide-react'
+import { tableReportPdf, appointmentPdf, downloadPdf, type AppointmentDoc } from '@/lib/pdf-reports'
 import { BackButton } from '@/components/back-button'
 import { createClient } from '@/lib/supabase/client'
 import { format } from 'date-fns'
@@ -258,6 +259,76 @@ export default function AppointmentsPage() {
     return matchesFilter && matchesSearch
   })
 
+  const statusText = (apt: Appointment) =>
+    apt.status === 'confirmed' ? 'Bestätigt' : apt.status === 'cancelled' ? 'Storniert' : apt.status === 'completed' ? 'Abgeschlossen' : 'Ausstehend'
+  const paymentText = (apt: Appointment) =>
+    apt.payment_method === 'online'
+      ? apt.payment_status === 'paid'
+        ? 'Online bezahlt'
+        : 'Wartet auf Zahlung'
+      : 'Vor Ort'
+  const aptDate = (apt: Appointment) => format(new Date(apt.availability.start_time), 'dd.MM.yyyy', { locale: de })
+  const aptTime = (apt: Appointment) =>
+    `${format(new Date(apt.availability.start_time), 'HH:mm')} - ${format(new Date(apt.availability.end_time), 'HH:mm')}`
+
+  async function exportListPdf() {
+    const list = [...filteredAppointments].sort(
+      (a, b) => new Date(a.availability.start_time).getTime() - new Date(b.availability.start_time).getTime(),
+    )
+    const active = list.filter((a) => a.status !== 'cancelled')
+    const paidOnline = active.filter((a) => a.payment_method === 'online' && a.payment_status === 'paid')
+    const onsite = active.filter((a) => a.payment_method !== 'online')
+    const sum = (arr: Appointment[]) => arr.reduce((t, a) => t + Number(a.services.price_eur || 0), 0)
+    const bytes = await tableReportPdf({
+      title: 'Termine und Zahlungen',
+      subtitle: `${list.length} Einträge${filter !== 'all' ? ` · Filter: ${filter}` : ''}${searchQuery ? ` · Suche: ${searchQuery}` : ''}`,
+      columns: [
+        { header: 'Datum', width: 9 },
+        { header: 'Zeit', width: 11 },
+        { header: 'Kunde/in', width: 16 },
+        { header: 'Telefon', width: 11 },
+        { header: 'Leistung', width: 22 },
+        { header: 'Preis CHF', width: 8, align: 'right' },
+        { header: 'Status', width: 10 },
+        { header: 'Zahlung', width: 13 },
+      ],
+      rows: list.map((a) => [
+        aptDate(a),
+        aptTime(a),
+        getClientName(a),
+        getClientPhone(a) ?? '',
+        a.services.name_de,
+        String(a.services.price_eur),
+        statusText(a),
+        paymentText(a),
+      ]),
+      summary: [
+        `Online bezahlt: ${paidOnline.length} Termine · ${sum(paidOnline).toFixed(2)} CHF`,
+        `Vor Ort zu zahlen: ${onsite.length} Termine · ${sum(onsite).toFixed(2)} CHF`,
+        `Storniert (nicht gezählt): ${list.length - active.length}`,
+      ],
+    })
+    downloadPdf(bytes, `SanaBalance-Termine-${format(new Date(), 'yyyy-MM-dd')}.pdf`)
+  }
+
+  async function exportAppointmentPdf(apt: Appointment) {
+    const doc: AppointmentDoc = {
+      service: apt.services.name_de,
+      duration: apt.services.duration_minutes,
+      price: apt.services.price_eur,
+      date: aptDate(apt),
+      time: aptTime(apt),
+      client: getClientName(apt),
+      email: apt.guest_email ?? '',
+      phone: getClientPhone(apt) ?? '',
+      payment: paymentText(apt),
+      status: statusText(apt),
+      notes: apt.notes ?? '',
+      id: apt.id,
+    }
+    downloadPdf(await appointmentPdf(doc), `SanaBalance-Termin-${doc.date}-${getClientName(apt).replace(/\s+/g, '_')}.pdf`)
+  }
+
   return (
     <div className="min-h-screen p-4 lg:p-8">
       <div className="max-w-7xl mx-auto">
@@ -269,10 +340,16 @@ export default function AppointmentsPage() {
             </h1>
             <p className="text-gray-700 dark:text-amber-100">Verwaltung aller Buchungen</p>
           </div>
-          <Button onClick={() => setIsModalOpen(true)}>
-            <Calendar className="h-4 w-4 mr-2" />
-            Neuer Termin
-          </Button>
+          <div className="flex gap-3">
+            <Button onClick={exportListPdf} variant="outline">
+              <FileDown className="h-4 w-4 mr-2" />
+              Liste als PDF
+            </Button>
+            <Button onClick={() => setIsModalOpen(true)}>
+              <Calendar className="h-4 w-4 mr-2" />
+              Neuer Termin
+            </Button>
+          </div>
         </div>
 
         {/* Add Appointment Modal */}
@@ -548,6 +625,12 @@ export default function AppointmentsPage() {
                                 className="text-amber-700 hover:text-amber-900 dark:text-amber-400 dark:hover:text-amber-300 text-sm min-w-[90px] truncate"
                               >
                                 {apt.status === 'confirmed' ? 'Stornieren' : 'Bestätigen'}
+                              </button>
+                              <button
+                                onClick={() => exportAppointmentPdf(apt)}
+                                className="text-gray-700 hover:text-gray-900 dark:text-gray-300 text-sm"
+                              >
+                                PDF
                               </button>
                               <button 
                                 onClick={() => handleDelete(apt.id)}
