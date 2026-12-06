@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { Header } from '@/components/header'
+import { PaymentMethods } from '@/components/payment-methods'
 import { BookingSteps } from '@/components/booking/booking-steps'
 import { ServiceSelection } from '@/components/booking/service-selection'
 import { DateTimeSelection } from '@/components/booking/datetime-selection'
@@ -87,6 +88,9 @@ export default function BookingPage() {
                 onBack={handleBack}
               />
             )}
+          </div>
+          <div className="mt-10 pt-6 border-t border-[#E8DDD3]">
+            <PaymentMethods />
           </div>
         </div>
       </main>

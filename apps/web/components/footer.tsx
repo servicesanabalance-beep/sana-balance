@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { Facebook, Instagram } from 'lucide-react'
+import { PaymentMethods } from '@/components/payment-methods'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -114,6 +115,12 @@ export function Footer() {
               </div>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container mx-auto px-4 py-6">
+          <PaymentMethods variant="dark" />
         </div>
       </div>
 
