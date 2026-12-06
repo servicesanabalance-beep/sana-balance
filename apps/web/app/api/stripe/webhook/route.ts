@@ -2,13 +2,16 @@ import { NextResponse } from 'next/server'
 import Stripe from 'stripe'
 import { Resend } from 'resend'
 import { createServiceClient } from '@/lib/supabase/service'
+import { buildVoucherPdf } from '@/lib/voucher-pdf'
 
 const ADMIN_EMAIL = 'kontakt@sanabalance.ch'
 const FROM_ADDRESS = process.env.RESEND_FROM || 'SanaBalance <kontakt@sanabalance.ch>'
 
 const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!)
 
-async function sendMail(to: string | undefined, subject: string, html: string, replyTo?: string) {
+type Attachment = { filename: string; content: Buffer }
+
+async function sendMail(to: string | undefined, subject: string, html: string, replyTo?: string, attachments?: Attachment[]) {
   if (!to || !process.env.RESEND_API_KEY) {
     console.log('Stripe webhook (no email sent):', subject)
     return
@@ -20,6 +23,7 @@ async function sendMail(to: string | undefined, subject: string, html: string, r
       subject,
       html,
       ...(replyTo ? { replyTo } : {}),
+      ...(attachments?.length ? { attachments } : {}),
     })
   } catch (err) {
     console.error('Stripe webhook: email failed', err)
@@ -103,6 +107,20 @@ export async function POST(request: Request) {
 
       // null = already processed on an earlier delivery of this event → no duplicate mails
       if (voucher) {
+        let attachments: Attachment[] | undefined
+        try {
+          const pdf = await buildVoucherPdf({
+            code: voucher.code,
+            amountChf,
+            serviceName: m.service_name ?? 'Gutschein',
+            recipientName: m.recipient_name || null,
+            buyerName: m.client_name ?? '',
+            issuedAt: new Date(),
+          })
+          attachments = [{ filename: `SanaBalance-Gutschein-${voucher.code}.pdf`, content: Buffer.from(pdf) }]
+        } catch (err) {
+          console.error('Stripe webhook: voucher PDF failed', err)
+        }
         const recipientLine = m.recipient_name ? `<p><strong>Für:</strong> ${esc(m.recipient_name)}</p>` : ''
         await sendMail(
           adminTo,
@@ -115,8 +133,10 @@ export async function POST(request: Request) {
            ${recipientLine}
            <p><strong>E-Mail:</strong> ${esc(m.client_email ?? '')}</p>
            <p><strong>Telefon:</strong> ${esc(m.client_phone ?? '')}</p>
-           <p><strong>Bitte Kunde kontaktieren</strong>, um den Gutschein zu übergeben bzw. einen Termin zu vereinbaren.</p>`,
+           <p><strong>Bitte Kunde kontaktieren</strong>, um den Gutschein zu übergeben bzw. einen Termin zu vereinbaren.</p>
+           <p>Der Gutschein liegt als PDF bei.</p>`,
           m.client_email || undefined,
+          attachments,
         )
         await sendMail(
           live ? m.client_email : process.env.TEST_NOTIFY_EMAIL,
@@ -125,9 +145,11 @@ export async function POST(request: Request) {
            <p>Ihr Gutschein <strong>${esc(m.service_name ?? '')}</strong> (${amount} CHF) ist bezahlt.</p>
            <p><strong>Gutschein-Nr.: ${voucher.code}</strong></p>
            ${m.recipient_name ? `<p>Ausgestellt für: ${esc(m.recipient_name)}</p>` : ''}
-           <p>Wir melden uns in Kürze bei Ihnen, um den Gutschein zu übergeben und einen Termin zu vereinbaren. Bitte halten Sie die Nummer bei der Einlösung bereit.</p>
+           <p>Ihren Gutschein finden Sie als <strong>PDF im Anhang</strong> – zum Ausdrucken oder Verschenken. Bitte halten Sie die Nummer bei der Einlösung bereit.</p>
+           <p>Wir melden uns in Kürze bei Ihnen, um einen Termin zu vereinbaren.</p>
            <p>Herzliche Grüsse<br>SanaBalance</p>`,
           ADMIN_EMAIL,
+          attachments,
         )
       }
       return NextResponse.json({ received: true })
