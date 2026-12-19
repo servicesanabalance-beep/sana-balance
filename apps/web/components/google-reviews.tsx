@@ -1,5 +1,6 @@
 import { Star, ExternalLink, PenLine } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
+import { ReviewsCarousel } from '@/components/reviews-carousel'
 import type { GoogleReviews as GoogleReviewsData } from '@/lib/google-reviews'
 
 function Stars({ rating, size = 'w-4 h-4' }: { rating: number; size?: string }) {
@@ -65,10 +66,10 @@ export function GoogleReviews({ data }: { data: GoogleReviewsData | null | undef
         </Reveal>
 
         {data.reviews.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <Reveal>
+          <ReviewsCarousel label="Google-Bewertungen">
             {data.reviews.map((r, i) => (
-              <Reveal key={`${r.author}-${i}`} delay={(i % 3) * 100}>
-                <figure className="flex flex-col h-full p-6 rounded-sana bg-white shadow-sana">
+                <figure key={`${r.author}-${i}`} className="flex flex-col h-full p-6 rounded-sana bg-white shadow-sana">
                   <div className="flex items-center gap-3 mb-3">
                     {r.authorPhoto ? (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -111,9 +112,9 @@ export function GoogleReviews({ data }: { data: GoogleReviewsData | null | undef
                     <span>Bewertung auf Google</span>
                   </div>
                 </figure>
-              </Reveal>
             ))}
-          </div>
+          </ReviewsCarousel>
+          </Reveal>
         )}
 
         <Reveal>

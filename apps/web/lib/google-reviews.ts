@@ -51,8 +51,8 @@ export async function getGoogleReviews(): Promise<GoogleReviews | null> {
           'X-Goog-Api-Key': key,
           'X-Goog-FieldMask': 'rating,userRatingCount,googleMapsUri,reviews',
         },
-        // Refresh every 6 hours: keeps reviews current and API usage low.
-        next: { revalidate: 21600 },
+        // Refresh once a day: new reviews show up within 24 hours, ~30 API calls a month.
+        next: { revalidate: 86400 },
       },
     )
     if (!res.ok) return null
