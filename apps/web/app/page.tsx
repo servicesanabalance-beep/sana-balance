@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
 import { PageClient } from './page-client'
+import { getPublicServices } from '@/lib/public-services'
+
+// Prices come from the database; refresh the cached page hourly.
+export const revalidate = 3600
 
 export const metadata: Metadata = {
   title: "SanaBalance Massagen Grabs – Massage Grabs, St. Gallen",
@@ -63,14 +67,16 @@ const jsonLd = {
   ],
 }
 
-export default function Home() {
+export default async function Home() {
+  const services = await getPublicServices()
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageClient />
+      <PageClient initialServices={services} />
     </>
   )
 }

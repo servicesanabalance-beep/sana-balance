@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { Reveal } from '@/components/reveal'
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@sana-balance/ui'
 import { useServices } from '@/hooks/use-services'
+import type { Service } from '@sana-balance/core'
 
 const services: { key: string; namePrefix: string; image: string; href?: string; isNew?: boolean; fallbackLines?: string[] }[] = [
   {
@@ -55,9 +56,10 @@ function priceLinesFor(dbServices: { name_de: string; duration_minutes: number; 
   return uniqueMatches.map((s) => `${s.duration_minutes} Min. – ${s.price_eur} CHF`)
 }
 
-export function Services() {
+export function Services({ initialServices }: { initialServices?: Service[] }) {
   const t = useTranslations('services')
-  const { data: dbServices } = useServices()
+  const { data } = useServices()
+  const dbServices = data ?? initialServices
 
   return (
     <section id="services" className="py-20 bg-white">

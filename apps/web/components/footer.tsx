@@ -31,12 +31,12 @@ export function Footer() {
             <h3 className="text-lg font-serif font-semibold mb-4">Navigation</h3>
             <ul className="space-y-3">
               <li>
-                <Link href="#about" className="text-white/80 hover:text-white transition-colors">
+                <Link href="/#about" className="text-white/80 hover:text-white transition-colors">
                   Über uns
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="text-white/80 hover:text-white transition-colors">
+                <Link href="/#services" className="text-white/80 hover:text-white transition-colors">
                   Massagen
                 </Link>
               </li>
@@ -56,7 +56,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#contact" className="text-white/80 hover:text-white transition-colors">
+                <Link href="/massage-grabs" className="text-white/80 hover:text-white transition-colors">
+                  Massage in Grabs
+                </Link>
+              </li>
+              <li>
+                <Link href="/#contact" className="text-white/80 hover:text-white transition-colors">
                   Kontakt
                 </Link>
               </li>

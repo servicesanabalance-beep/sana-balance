@@ -14,8 +14,9 @@ import { UnternehmenTeaser } from '@/components/unternehmen-teaser'
 import { Footer } from '@/components/footer'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { BottomNav } from '@/components/bottom-nav'
+import type { Service } from '@sana-balance/core'
 
-export function PageClient() {
+export function PageClient({ initialServices }: { initialServices?: Service[] }) {
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
@@ -45,7 +46,7 @@ export function PageClient() {
       <main className="pt-20">
         <Hero />
         <Features />
-        <Services />
+        <Services initialServices={initialServices} />
         <Treuebonus />
         <MobileMassage />
         <UnternehmenTeaser />
