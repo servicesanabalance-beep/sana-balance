@@ -5,11 +5,13 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useCallback, useEffect, useState } from 'react'
 import { Button } from '@sana-balance/ui'
+import { Star } from 'lucide-react'
+import { GoogleLogo } from '@/components/google-reviews'
 
 /** Time each hero slide stays visible, in milliseconds. */
 const SLIDE_INTERVAL_MS = 4000
 
-export function Hero() {
+export function Hero({ rating }: { rating?: { rating: number; total: number } | null }) {
   const t = useTranslations('hero')
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
@@ -104,12 +106,30 @@ export function Hero() {
               {t('description')}
             </p>
 
-            <div className="animate-fade-up [animation-delay:480ms]">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 animate-fade-up [animation-delay:480ms]">
               <Button asChild size="lg">
                 <Link href="/booking" tabIndex={active === 0 ? 0 : -1}>
                   {t('cta')}
                 </Link>
               </Button>
+              {rating && (
+                <a
+                  href="#bewertungen"
+                  tabIndex={active === 0 ? 0 : -1}
+                  aria-label={`${rating.rating.toLocaleString('de-CH')} von 5 Sternen, ${rating.total} Google-Bewertungen`}
+                  className="inline-flex items-center gap-1.5 sm:gap-2 rounded-full bg-white/90 backdrop-blur-sm px-3 sm:px-4 py-2.5 shadow-sana hover:bg-white transition-colors"
+                >
+                  <GoogleLogo className="w-4 h-4" />
+                  <Star className="w-4 h-4 fill-[#E7A93A] text-[#E7A93A]" aria-hidden="true" />
+                  <span className="font-bold text-[#6B5744]">
+                    {rating.rating.toLocaleString('de-CH', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
+                  </span>
+                  <span className="text-sm text-[#6B5744] sm:hidden">({rating.total})</span>
+                  <span className="text-sm text-[#6B5744] hidden sm:inline">
+                    · {rating.total} Google-{rating.total === 1 ? 'Bewertung' : 'Bewertungen'}
+                  </span>
+                </a>
+              )}
             </div>
           </div>
 

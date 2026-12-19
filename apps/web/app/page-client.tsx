@@ -52,7 +52,7 @@ export function PageClient({
     <>
       <Header />
       <main className="pt-20">
-        <Hero />
+        <Hero rating={reviews ? { rating: reviews.rating, total: reviews.total } : null} />
         <Features />
         <Services initialServices={initialServices} />
         <Treuebonus />
