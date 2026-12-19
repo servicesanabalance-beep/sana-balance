@@ -15,8 +15,16 @@ import { Footer } from '@/components/footer'
 import { ScrollToTop } from '@/components/scroll-to-top'
 import { BottomNav } from '@/components/bottom-nav'
 import type { Service } from '@sana-balance/core'
+import { GoogleReviews } from '@/components/google-reviews'
+import type { GoogleReviews as GoogleReviewsData } from '@/lib/google-reviews'
 
-export function PageClient({ initialServices }: { initialServices?: Service[] }) {
+export function PageClient({
+  initialServices,
+  reviews,
+}: {
+  initialServices?: Service[]
+  reviews?: GoogleReviewsData | null
+}) {
   useEffect(() => {
     if ('scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
@@ -52,6 +60,7 @@ export function PageClient({ initialServices }: { initialServices?: Service[] })
         <UnternehmenTeaser />
         <ThomasSection />
         <About />
+        <GoogleReviews data={reviews} />
         <Contact />
       </main>
       <div className="pb-16 lg:pb-0">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { PageClient } from './page-client'
 import { getPublicServices } from '@/lib/public-services'
+import { getGoogleReviews } from '@/lib/google-reviews'
 
 // Prices come from the database; refresh the cached page hourly.
 export const revalidate = 3600
@@ -68,7 +69,7 @@ const jsonLd = {
 }
 
 export default async function Home() {
-  const services = await getPublicServices()
+  const [services, reviews] = await Promise.all([getPublicServices(), getGoogleReviews()])
 
   return (
     <>
@@ -76,7 +77,7 @@ export default async function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageClient initialServices={services} />
+      <PageClient initialServices={services} reviews={reviews} />
     </>
   )
 }
