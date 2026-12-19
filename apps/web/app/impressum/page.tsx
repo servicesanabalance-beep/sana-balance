@@ -36,7 +36,7 @@ export default function Impressum() {
             </h2>
             <p>
               <strong>Telefon:</strong> 079 489 50 18<br />
-              <strong>E-Mail:</strong> <a href="mailto:kontakt@sanabalance.ch" className="text-[#8B7355] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a><br />
+              <strong>E-Mail:</strong> <a href="mailto:kontakt@sanabalance.ch" className="text-[#7D6750] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a><br />
               <strong>Web:</strong> sanabalance.ch
             </p>
           </section>
@@ -138,7 +138,7 @@ export default function Impressum() {
               Die auf dieser Website verwendeten Bilder stammen von:
             </p>
             <ul className="list-disc pl-6 space-y-2">
-              <li><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" className="text-[#8B7355] hover:text-[#6B5744] underline">Unsplash</a> - Lizenzfreie Bilder</li>
+              <li><a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" className="text-[#7D6750] hover:text-[#6B5744] underline">Unsplash</a> - Lizenzfreie Bilder</li>
               <li>Eigene Aufnahmen</li>
             </ul>
           </section>

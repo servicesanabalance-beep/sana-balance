@@ -6,13 +6,13 @@ export function PaymentMethods({ variant = 'light' }: { variant?: 'light' | 'dar
   const base = dark ? 'bg-white border-white/20' : 'bg-white border-[#E8DDD3]'
   return (
     <div className="text-center">
-      <p className={`text-sm mb-3 ${dark ? 'text-white/80' : 'text-[#8B7355]'}`}>
+      <p className={`text-sm mb-3 ${dark ? 'text-white/80' : 'text-[#7D6750]'}`}>
         Bezahlen Sie sicher online – mit TWINT, Karte, Apple Pay oder Google Pay – oder bequem vor Ort.
       </p>
-      <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Zahlungsarten">
+      <div className="flex flex-wrap items-center justify-center gap-2" role="group" aria-label="Zahlungsarten">
         <span className={`${badge} ${base}`} style={{ color: '#000', letterSpacing: '0.08em' }}>TWINT</span>
         <span className={`${badge} ${base}`} style={{ color: '#1A1F71', fontStyle: 'italic', fontSize: 14 }}>VISA</span>
-        <span className={`${badge} ${base} gap-0`} aria-label="Mastercard">
+        <span className={`${badge} ${base} gap-0`} role="img" aria-label="Mastercard">
           <span className="inline-block w-4 h-4 rounded-full" style={{ background: '#EB001B' }} />
           <span className="inline-block w-4 h-4 rounded-full -ml-1.5" style={{ background: '#F79E1B', opacity: 0.9 }} />
         </span>

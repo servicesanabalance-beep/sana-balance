@@ -50,7 +50,7 @@ export default function Datenschutz() {
               Rossweidstrasse 4<br />
               9472 Grabs<br />
               Schweiz<br />
-              E-Mail: <a href="mailto:kontakt@sanabalance.ch" className="text-[#8B7355] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
+              E-Mail: <a href="mailto:kontakt@sanabalance.ch" className="text-[#7D6750] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
             </p>
           </section>
 
@@ -162,9 +162,9 @@ export default function Datenschutz() {
             </p>
             <p>
               Weitere Informationen zu Google Fonts finden Sie unter:{' '}
-              <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer" className="text-[#8B7355] hover:text-[#6B5744] underline">developers.google.com/fonts/faq</a>{' '}
+              <a href="https://developers.google.com/fonts/faq" target="_blank" rel="noopener noreferrer" className="text-[#7D6750] hover:text-[#6B5744] underline">developers.google.com/fonts/faq</a>{' '}
               und in der Datenschutzerklärung von Google:{' '}
-              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#8B7355] hover:text-[#6B5744] underline">policies.google.com/privacy</a>
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#7D6750] hover:text-[#6B5744] underline">policies.google.com/privacy</a>
             </p>
           </section>
 
@@ -217,7 +217,7 @@ export default function Datenschutz() {
             </p>
             <p>
               Weitere Informationen:{' '}
-              <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" className="text-[#8B7355] hover:text-[#6B5744] underline">unsplash.com</a>
+              <a href="https://unsplash.com/" target="_blank" rel="noopener noreferrer" className="text-[#7D6750] hover:text-[#6B5744] underline">unsplash.com</a>
             </p>
 
             <h3 className="text-xl font-serif font-semibold text-sana-brown-dark mt-6 mb-3">
@@ -235,7 +235,7 @@ export default function Datenschutz() {
             </p>
             <p>
               Weitere Informationen:{' '}
-              <a href="https://supabase.com/" target="_blank" rel="noopener noreferrer" className="text-[#8B7355] hover:text-[#6B5744] underline">supabase.com</a>
+              <a href="https://supabase.com/" target="_blank" rel="noopener noreferrer" className="text-[#7D6750] hover:text-[#6B5744] underline">supabase.com</a>
             </p>
           </section>
 
@@ -255,7 +255,7 @@ export default function Datenschutz() {
               <li>Widerspruch gegen die Verarbeitung</li>
             </ul>
             <p>
-              Zur Ausübung dieser Rechte wenden Sie sich bitte an: <a href="mailto:kontakt@sanabalance.ch" className="text-[#8B7355] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
+              Zur Ausübung dieser Rechte wenden Sie sich bitte an: <a href="mailto:kontakt@sanabalance.ch" className="text-[#7D6750] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
             </p>
           </section>
 
@@ -294,7 +294,7 @@ export default function Datenschutz() {
               13. Fragen zum Datenschutz
             </h2>
             <p>
-              Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail an: <a href="mailto:kontakt@sanabalance.ch" className="text-[#8B7355] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
+              Wenn Sie Fragen zum Datenschutz haben, schreiben Sie uns bitte eine E-Mail an: <a href="mailto:kontakt@sanabalance.ch" className="text-[#7D6750] hover:text-[#6B5744] underline">kontakt@sanabalance.ch</a>
             </p>
           </section>
 

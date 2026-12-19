@@ -11,17 +11,17 @@ export function Reconnective() {
               Reconnective Healing®
             </h2>
             
-            <p className="text-[#8B7355] text-lg leading-relaxed mb-6">
+            <p className="text-[#7D6750] text-lg leading-relaxed mb-6">
               Stellen Sie mit Reconnective Healing® Ihre Balance und innere Harmonie wieder her. Erleben Sie eine Behandlung, die Sie mit Körper, Geist und Seele in Einklang bringt.
             </p>
             
-            <p className="text-[#8B7355] leading-relaxed mb-8">
+            <p className="text-[#7D6750] leading-relaxed mb-8">
               Diese revolutionäre Heilmethode arbeitet mit universellen Frequenzen, die tiefgreifende Transformation ermöglichen. Reconnective Healing® geht über traditionelle Energiearbeit hinaus und öffnet neue Dimensionen der Heilung.
             </p>
 
             <a
               href="/booking"
-              className="inline-block bg-[#8B7355] hover:bg-[#6B5744] text-white font-medium px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
+              className="inline-block bg-[#7D6750] hover:bg-[#6B5744] text-white font-medium px-8 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl"
             >
               Termin buchen
             </a>

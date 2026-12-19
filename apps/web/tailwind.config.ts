@@ -12,7 +12,7 @@ const config: Config = {
         sana: {
           cream: '#F5F1ED',
           beige: '#E8DDD3',
-          brown: '#8B7355',
+          brown: '#7D6750',
           'brown-dark': '#6B5744',
           gold: '#C9A87C',
           white: '#FFFFFF',

@@ -51,7 +51,7 @@ export function VoucherCheckout({ service, onBack }: VoucherCheckoutProps) {
     <div className="space-y-6">
       <div className="text-center">
         <h2 className="text-2xl font-serif font-semibold text-[#6B5744] mb-2">Gutschein kaufen</h2>
-        <p className="text-[#8B7355]">Ein Gutschein hat kein Datum – Sie bezahlen direkt online.</p>
+        <p className="text-[#7D6750]">Ein Gutschein hat kein Datum – Sie bezahlen direkt online.</p>
       </div>
 
       <Card className="max-w-md mx-auto bg-white border-2 border-[#E8DDD3] shadow-xl">
@@ -62,9 +62,9 @@ export function VoucherCheckout({ service, onBack }: VoucherCheckoutProps) {
         </CardHeader>
         <CardContent className="space-y-3">
           <p className="font-semibold text-[#6B5744]">{service.title.trim()}</p>
-          {service.description && <p className="text-sm text-[#8B7355]">{service.description}</p>}
+          {service.description && <p className="text-sm text-[#7D6750]">{service.description}</p>}
           <div className="flex justify-between pt-3 border-t border-[#E8DDD3]">
-            <span className="text-[#8B7355]">Preis</span>
+            <span className="text-[#7D6750]">Preis</span>
             <span className="text-xl font-serif font-semibold text-[#6B5744]">{service.price} CHF</span>
           </div>
           <p className="text-sm text-[#6B5744] bg-[#F5EBDD] rounded-lg p-3">

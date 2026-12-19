@@ -47,7 +47,7 @@ export function MobileMassage() {
             </h3>
 
             {/* Description */}
-            <p className="text-[#8B7355] text-lg leading-relaxed">
+            <p className="text-[#7D6750] text-lg leading-relaxed">
               Sparen Sie Zeit und entspannen Sie sich, ohne das Haus verlassen zu müssen.
               Ich komme zu Ihnen nach Hause und biete volle Professionalität sowie die Ruhe,
               die Sie brauchen. Die ideale Lösung für vielbeschäftigte Menschen oder solche,
@@ -76,13 +76,13 @@ export function MobileMassage() {
             <div className="grid grid-cols-2 gap-8 pt-2 border-t border-[#D4C4B0]">
               <div className="pt-5">
                 <div className="text-2xl font-serif italic text-[#6B5744]">Volle</div>
-                <div className="text-[10px] font-semibold tracking-[0.15em] text-[#8B7355] uppercase mt-1">
+                <div className="text-[10px] font-semibold tracking-[0.15em] text-[#7D6750] uppercase mt-1">
                   Ausstattung
                 </div>
               </div>
               <div className="pt-5">
                 <div className="text-2xl font-serif italic text-[#6B5744]">Null</div>
-                <div className="text-[10px] font-semibold tracking-[0.15em] text-[#8B7355] uppercase mt-1">
+                <div className="text-[10px] font-semibold tracking-[0.15em] text-[#7D6750] uppercase mt-1">
                   Stress mit Anfahrt
                 </div>
               </div>

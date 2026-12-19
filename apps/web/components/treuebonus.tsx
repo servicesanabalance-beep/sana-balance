@@ -57,7 +57,7 @@ export function Treuebonus() {
               <div className="flex items-center justify-between mb-6">
                 <div>
                   <div className="font-serif font-bold text-2xl text-[#6B5744]">SanaBalance</div>
-                  <div className="text-[10px] font-semibold tracking-[0.2em] text-[#8B7355] uppercase mt-0.5">
+                  <div className="text-[10px] font-semibold tracking-[0.2em] text-[#7D6750] uppercase mt-0.5">
                     Treuekarte
                   </div>
                 </div>
@@ -103,7 +103,7 @@ export function Treuebonus() {
                   <h3 className="text-xl font-serif font-bold text-[#6B5744] mb-1">
                     {step.title}
                   </h3>
-                  <p className="text-[#8B7355] leading-relaxed">
+                  <p className="text-[#7D6750] leading-relaxed">
                     {step.description}
                   </p>
                 </div>
@@ -111,7 +111,7 @@ export function Treuebonus() {
             ))}
 
             {/* Note */}
-            <p className="text-sm text-[#8B7355] italic border-l-2 border-[#C9A87C] pl-4">
+            <p className="text-sm text-[#7D6750] italic border-l-2 border-[#C9A87C] pl-4">
               Ihre physische Treuekarte erhalten Sie direkt in der Praxis.
             </p>
           </div>

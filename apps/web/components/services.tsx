@@ -120,7 +120,7 @@ export function Services({ initialServices }: { initialServices?: Service[] }) {
                   <h3 className="text-3xl md:text-4xl font-serif font-bold text-[#6B5744] mb-6">
                     {t(`${service.key}.name`)}
                   </h3>
-                  <p className="text-[#8B7355] text-lg leading-relaxed">
+                  <p className="text-[#7D6750] text-lg leading-relaxed">
                     {t(`${service.key}.description`)}
                   </p>
                   {service.href && (

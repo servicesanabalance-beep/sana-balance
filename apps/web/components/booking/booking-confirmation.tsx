@@ -149,17 +149,17 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
       <div className="text-center space-y-6">
         <div className="flex justify-center">
           <div className="rounded-full bg-[#C9A87C]/20 p-6">
-            <CheckCircle className="h-16 w-16 text-[#8B7355]" />
+            <CheckCircle className="h-16 w-16 text-[#7D6750]" />
           </div>
         </div>
         <div>
           <h2 className="text-3xl font-serif font-semibold text-[#6B5744] mb-2">
             Hallo {firstName || 'und vielen Dank'}!
           </h2>
-          <p className="text-lg text-[#8B7355] mb-2">
+          <p className="text-lg text-[#7D6750] mb-2">
             Vielen Dank für Ihre Buchung!
           </p>
-          <p className="text-base text-[#8B7355]">
+          <p className="text-base text-[#7D6750]">
             Wir haben Ihnen eine Bestätigung per E-Mail gesendet.
           </p>
         </div>
@@ -169,26 +169,26 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
-              <p className="text-sm text-[#8B7355] mb-1">Massage</p>
+              <p className="text-sm text-[#7D6750] mb-1">Massage</p>
               <p className="font-semibold text-[#6B5744]">{service.title}</p>
             </div>
             <div className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 text-[#8B7355]" />
+              <Calendar className="h-4 w-4 text-[#7D6750]" />
               <p className="text-[#6B5744]">
                 {format(date, 'EEEE, dd. MMMM yyyy', { locale: de })}
               </p>
             </div>
             <div className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[#8B7355]" />
+              <Clock className="h-4 w-4 text-[#7D6750]" />
               <p className="text-[#6B5744]">{time} Uhr</p>
             </div>
             <div className="pt-4 border-t border-[#E8DDD3]">
               <div className="flex justify-between">
-                <span className="text-[#8B7355]">Dauer</span>
+                <span className="text-[#7D6750]">Dauer</span>
                 <span className="font-semibold text-[#6B5744]">{service.duration} Min</span>
               </div>
               <div className="flex justify-between mt-2">
-                <span className="text-[#8B7355]">Preis</span>
+                <span className="text-[#7D6750]">Preis</span>
                 <span className="font-semibold text-[#6B5744]">{service.price} CHF</span>
               </div>
             </div>
@@ -216,7 +216,7 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
         <h2 className="text-2xl font-serif font-semibold text-[#6B5744] mb-2">
           Termin bestätigen
         </h2>
-        <p className="text-[#8B7355]">
+        <p className="text-[#7D6750]">
           Bitte überprüfen Sie Ihre Buchungsdetails
         </p>
       </div>
@@ -227,30 +227,30 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
         </CardHeader>
         <CardContent className="space-y-4">
           <div>
-            <p className="text-sm text-[#8B7355] mb-1">Massage</p>
+            <p className="text-sm text-[#7D6750] mb-1">Massage</p>
             <p className="font-semibold text-[#6B5744]">{service.title}</p>
-            <p className="text-sm text-[#8B7355] mt-1">{service.description}</p>
+            <p className="text-sm text-[#7D6750] mt-1">{service.description}</p>
           </div>
 
           <div className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 text-[#8B7355]" />
+            <Calendar className="h-4 w-4 text-[#7D6750]" />
             <p className="text-[#6B5744]">
               {format(date, 'EEEE, dd. MMMM yyyy', { locale: de })}
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-[#8B7355]" />
+            <Clock className="h-4 w-4 text-[#7D6750]" />
             <p className="text-[#6B5744]">{time} Uhr</p>
           </div>
 
           <div className="pt-4 border-t border-[#E8DDD3]">
             <div className="flex justify-between">
-              <span className="text-[#8B7355]">Dauer</span>
+              <span className="text-[#7D6750]">Dauer</span>
               <span className="font-semibold text-[#6B5744]">{service.duration} Minuten</span>
             </div>
             <div className="flex justify-between mt-2">
-              <span className="text-[#8B7355]">Preis</span>
+              <span className="text-[#7D6750]">Preis</span>
               <span className="text-xl font-serif font-semibold text-[#6B5744]">
                 {service.price} CHF
               </span>
@@ -307,7 +307,7 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
                 className="w-full px-3 py-2 border border-[#E8DDD3] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C9A87C] bg-white text-[#6B5744]"
               />
             </div>
-            <p className="text-xs text-[#8B7355]">
+            <p className="text-xs text-[#7D6750]">
               Sie erhalten eine Bestätigung per E-Mail. Wir kontaktieren Sie bei Fragen telefonisch.
             </p>
           </CardContent>
@@ -338,7 +338,7 @@ export function BookingConfirmation({ service, date, time, availabilityId, onBac
                 />
                 <span>
                   <span className="block font-medium text-[#6B5744]">{opt.title}</span>
-                  <span className="block text-sm text-[#8B7355]">{opt.hint}</span>
+                  <span className="block text-sm text-[#7D6750]">{opt.hint}</span>
                 </span>
               </label>
             ))}

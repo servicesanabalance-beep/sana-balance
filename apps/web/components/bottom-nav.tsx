@@ -63,7 +63,7 @@ export function BottomNav() {
               className={`flex flex-1 flex-col items-center justify-center gap-1.5 transition-all duration-200 ${
                 isActive
                   ? 'text-sana-brown-dark scale-125'
-                  : 'text-sana-brown/50 hover:text-sana-brown scale-100'
+                  : 'text-sana-brown hover:text-sana-brown-dark scale-100'
               }`}
             >
               <Icon className={`transition-all ${isActive ? 'w-6 h-6 stroke-[3]' : 'w-5 h-5 stroke-[1.5]'}`} />

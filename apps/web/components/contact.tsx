@@ -16,7 +16,7 @@ export function Contact() {
             <h2 className="text-5xl font-serif font-bold text-[#6B5744] mb-4">
               Kontakt
             </h2>
-            <p className="text-[#8B7355] text-lg">
+            <p className="text-[#7D6750] text-lg">
               Wir freuen uns auf Ihre Nachricht
             </p>
           </div>
@@ -28,16 +28,16 @@ export function Contact() {
           <div className="space-y-6">
             {/* Address */}
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#8B7355]/10 flex items-center justify-center flex-shrink-0">
-                <MapPin className="w-5 h-5 text-[#8B7355]" />
+              <div className="w-12 h-12 rounded-full bg-[#7D6750]/10 flex items-center justify-center flex-shrink-0">
+                <MapPin className="w-5 h-5 text-[#7D6750]" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#6B5744] mb-1">Adresse</h4>
+                <h3 className="font-semibold text-[#6B5744] mb-1">Adresse</h3>
                 <a
                   href={MAPS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#8B7355] hover:text-[#6B5744] transition-colors leading-relaxed block"
+                  className="text-[#7D6750] hover:text-[#6B5744] transition-colors leading-relaxed block"
                 >
                   SanaBalance<br />
                   Thomas Gröbler<br />
@@ -49,7 +49,7 @@ export function Contact() {
                   href={MAPS_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-3 bg-[#8B7355] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
+                  className="inline-flex items-center gap-2 mt-3 bg-[#7D6750] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
                 >
                   <Navigation className="w-4 h-4" />
                   Route planen
@@ -59,15 +59,15 @@ export function Contact() {
 
             {/* Phone */}
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#8B7355]/10 flex items-center justify-center flex-shrink-0">
-                <Phone className="w-5 h-5 text-[#8B7355]" />
+              <div className="w-12 h-12 rounded-full bg-[#7D6750]/10 flex items-center justify-center flex-shrink-0">
+                <Phone className="w-5 h-5 text-[#7D6750]" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#6B5744] mb-1">Telefon</h4>
-                <p className="text-[#8B7355] mb-3">079 489 50 18</p>
+                <h3 className="font-semibold text-[#6B5744] mb-1">Telefon</h3>
+                <p className="text-[#7D6750] mb-3">079 489 50 18</p>
                 <a
                   href="tel:+41794895018"
-                  className="inline-flex items-center gap-2 bg-[#8B7355] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
+                  className="inline-flex items-center gap-2 bg-[#7D6750] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
                 >
                   <Phone className="w-4 h-4" />
                   Jetzt anrufen
@@ -77,15 +77,15 @@ export function Contact() {
 
             {/* Email */}
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#8B7355]/10 flex items-center justify-center flex-shrink-0">
-                <Mail className="w-5 h-5 text-[#8B7355]" />
+              <div className="w-12 h-12 rounded-full bg-[#7D6750]/10 flex items-center justify-center flex-shrink-0">
+                <Mail className="w-5 h-5 text-[#7D6750]" />
               </div>
               <div>
-                <h4 className="font-semibold text-[#6B5744] mb-1">E-Mail</h4>
-                <p className="text-[#8B7355] mb-3">kontakt@sanabalance.ch</p>
+                <h3 className="font-semibold text-[#6B5744] mb-1">E-Mail</h3>
+                <p className="text-[#7D6750] mb-3">kontakt@sanabalance.ch</p>
                 <a
                   href="mailto:kontakt@sanabalance.ch"
-                  className="inline-flex items-center gap-2 bg-[#8B7355] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
+                  className="inline-flex items-center gap-2 bg-[#7D6750] hover:bg-[#6B5744] text-white font-medium px-5 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
                 >
                   <Mail className="w-4 h-4" />
                   E-Mail senden
@@ -93,11 +93,11 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="pt-2 space-y-3 text-[#8B7355]">
+            <div className="pt-2 space-y-3 text-[#7D6750]">
               <p>Termine nach Vereinbarung/Buchung</p>
               <Link
                 href="/booking"
-                className="inline-block bg-[#C9A87C] hover:bg-[#8B7355] text-white font-medium px-6 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
+                className="inline-block bg-[#C9A87C] hover:bg-[#B8976B] text-sana-black font-medium px-6 py-2.5 rounded-full transition-all duration-300 shadow-md hover:shadow-lg text-sm"
               >
                 Termin buchen
               </Link>

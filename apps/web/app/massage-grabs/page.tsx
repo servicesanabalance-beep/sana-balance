@@ -392,7 +392,7 @@ export default async function MassageGrabs() {
                   <details className="group p-6 rounded-sana bg-sana-white shadow-sana">
                     <summary className="cursor-pointer list-none flex justify-between items-center gap-4 text-lg font-serif font-semibold text-sana-brown-dark">
                       <h3>{f.q}</h3>
-                      <span className="text-sana-gold text-2xl transition-transform group-open:rotate-45">+</span>
+                      <span aria-hidden="true" className="text-sana-brown-dark text-2xl transition-transform group-open:rotate-45">+</span>
                     </summary>
                     <p className="text-sana-brown leading-relaxed mt-3">{f.a}</p>
                   </details>
@@ -435,7 +435,7 @@ export default async function MassageGrabs() {
                   kontakt@sanabalance.ch
                 </a>
               </div>
-              <p className="text-white/70 mt-10 inline-flex items-center gap-2">
+              <p className="text-white/80 mt-10 inline-flex items-center gap-2">
                 <MapPin className="w-4 h-4" />
                 SanaBalance, Rossweidstrasse 4, 9472 Grabs
               </p>

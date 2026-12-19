@@ -38,16 +38,16 @@ export function CookieConsent() {
               <h3 className="text-xl font-serif font-bold text-[#6B5744] mb-3">
                 Cookie-Einstellungen
               </h3>
-              <p className="text-[#8B7355] leading-relaxed mb-4">
+              <p className="text-[#7D6750] leading-relaxed mb-4">
                 Wir verwenden Cookies, um Ihnen die bestmögliche Nutzung unserer Website zu ermöglichen. 
                 Cookies helfen uns, die Website-Leistung zu analysieren und Ihr Erlebnis zu verbessern. 
                 Durch die Nutzung unserer Website stimmen Sie der Verwendung von Cookies gemäß unserer{' '}
-                <Link href="/datenschutz" className="text-[#8B7355] underline hover:text-[#6B5744]">
+                <Link href="/datenschutz" className="text-[#7D6750] underline hover:text-[#6B5744]">
                   Datenschutzerklärung
                 </Link>
                 {' '}zu.
               </p>
-              <p className="text-sm text-[#8B7355]/80">
+              <p className="text-sm text-[#7D6750]/80">
                 Diese Website entspricht den Schweizer Datenschutzbestimmungen (DSG) und der DSGVO.
               </p>
             </div>
@@ -56,13 +56,13 @@ export function CookieConsent() {
             <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
               <button
                 onClick={handleDecline}
-                className="px-6 py-3 rounded-full border-2 border-[#E8DDD3] text-[#8B7355] hover:bg-[#F5F1ED] transition-colors font-medium whitespace-nowrap"
+                className="px-6 py-3 rounded-full border-2 border-[#E8DDD3] text-[#7D6750] hover:bg-[#F5F1ED] transition-colors font-medium whitespace-nowrap"
               >
                 Nur notwendige
               </button>
               <button
                 onClick={handleAccept}
-                className="px-6 py-3 rounded-full bg-[#8B7355] hover:bg-[#6B5744] text-white transition-colors font-medium shadow-lg whitespace-nowrap"
+                className="px-6 py-3 rounded-full bg-[#7D6750] hover:bg-[#6B5744] text-white transition-colors font-medium shadow-lg whitespace-nowrap"
               >
                 Alle akzeptieren
               </button>
@@ -72,7 +72,7 @@ export function CookieConsent() {
           {/* Close button */}
           <button
             onClick={handleDecline}
-            className="absolute top-4 right-4 text-[#8B7355] hover:text-[#6B5744] transition-colors"
+            className="absolute top-4 right-4 text-[#7D6750] hover:text-[#6B5744] transition-colors"
             aria-label="Schließen"
           >
             <X className="w-5 h-5" />

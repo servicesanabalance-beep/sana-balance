@@ -132,7 +132,7 @@ export function Footer() {
       {/* Copyright Bar */}
       <div className="border-t border-white/10">
         <div className="container mx-auto px-4 py-6">
-          <div className="flex flex-col md:flex-row justify-center items-center gap-6 text-sm text-white/60">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-6 text-sm text-white/80">
             <p>
               © {currentYear} SanaBalance. Alle Rechte vorbehalten.
             </p>
@@ -142,7 +142,7 @@ export function Footer() {
                 href="https://andrzejmich.ch" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                className="text-[#C9A87C] hover:text-[#8B7355] font-medium transition-colors"
+                className="text-[#E6D2B2] hover:text-white font-medium transition-colors"
               >
                 Andrzej Mich
               </a>
